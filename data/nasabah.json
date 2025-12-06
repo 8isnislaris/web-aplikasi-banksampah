@@ -1,0 +1,26 @@
+[
+    {
+        "id": "nasabah_001",
+        "nama": "Budi Santoso",
+        "email": "budi@email.com",
+        "telepon": "081234567890",
+        "alamat": "Jalan Merdeka No. 123, Bandung",
+        "tanggalDaftar": "2024-01-15"
+    },
+    {
+        "id": "nasabah_002",
+        "nama": "Siti Nurhaliza",
+        "email": "siti@email.com",
+        "telepon": "081234567891",
+        "alamat": "Jalan Sudirman No. 456, Jakarta",
+        "tanggalDaftar": "2024-01-20"
+    },
+    {
+        "id": "nasabah_003",
+        "nama": "Ahmad Wijaya",
+        "email": "ahmad@email.com",
+        "telepon": "081234567892",
+        "alamat": "Jalan Ahmad Yani No. 789, Surabaya",
+        "tanggalDaftar": "2024-02-01"
+    }
+]

@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Admin - Bank Sampah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10b981',
+                        secondary: '#3b82f6',
+                        accent: '#f59e0b'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar Navigation -->
+    <div class="flex h-screen">
+        <aside class="w-64 bg-gray-800 text-white md:block hidden">
+            <div class="p-6">
+                <h1 class="text-2xl font-bold"><i class="fas fa-recycle mr-2"></i>Bank Sampah</h1>
+                <p class="text-gray-400 text-sm mt-2">Dashboard Admin</p>
+            </div>
+            <nav class="mt-6">
+                <a href="index.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
+                </a>
+                <a href="nasabah.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-users mr-3"></i> Data Nasabah
+                </a>
+                <a href="jenis-barang.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-boxes mr-3"></i> Jenis Barang
+                </a>
+                <a href="transaksi.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-exchange-alt mr-3"></i> Transaksi
+                </a>
+                <a href="laporan.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-chart-bar mr-3"></i> Laporan
+                </a>
+                <a href="profile.html" class="block py-3 px-6 bg-primary hover:bg-emerald-600">
+                    <i class="fas fa-user-circle mr-3"></i> Profil Admin
+                </a>
+            </nav>
+            <div class="absolute bottom-0 w-64 p-6 border-t border-gray-700">
+                <div class="flex items-center mb-4">
+                    <img class="h-10 w-10 rounded-full user-avatar" src="https://ui-avatars.com/api/?name=Admin&background=10b981&color=fff" alt="Admin">
+                    <div class="ml-3">
+                        <p class="font-medium user-name">Admin Bank Sampah</p>
+                        <p class="text-sm text-gray-400 user-role">Administrator</p>
+                    </div>
+                </div>
+                <button class="btn-logout w-full bg-gray-700 hover:bg-gray-600 text-white py-2 rounded-lg text-sm">
+                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Mobile Header -->
+        <div class="md:hidden fixed top-0 left-0 right-0 bg-gray-800 text-white p-4 z-10">
+            <div class="flex justify-between items-center">
+                <h1 class="text-xl font-bold"><i class="fas fa-recycle mr-2"></i>Bank Sampah</h1>
+                <button id="mobile-menu-btn" class="text-white">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Sidebar -->
+        <div id="mobile-sidebar" class="md:hidden fixed inset-0 z-20 hidden">
+            <div class="absolute inset-0 bg-black bg-opacity-50" id="sidebar-overlay"></div>
+            <div class="absolute left-0 top-0 bottom-0 w-64 bg-gray-800 text-white">
+                <div class="p-6">
+                    <h1 class="text-2xl font-bold"><i class="fas fa-recycle mr-2"></i>Bank Sampah</h1>
+                    <p class="text-gray-400 text-sm mt-2">Dashboard Admin</p>
+                </div>
+                <nav class="mt-6">
+                    <a href="index.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
+                    </a>
+                    <a href="nasabah.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-users mr-3"></i> Data Nasabah
+                    </a>
+                    <a href="jenis-barang.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-boxes mr-3"></i> Jenis Barang
+                    </a>
+                    <a href="transaksi.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-exchange-alt mr-3"></i> Transaksi
+                    </a>
+                    <a href="laporan.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-chart-bar mr-3"></i> Laporan
+                    </a>
+                    <a href="profile.html" class="block py-3 px-6 bg-primary hover:bg-emerald-600">
+                        <i class="fas fa-user-circle mr-3"></i> Profil Admin
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto p-4 md:p-8 mt-16 md:mt-0">
+            <!-- Header Section -->
+            <div class="mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Profil Admin</h2>
+                <p class="text-gray-600">Kelola profil dan pengaturan akun administrator</p>
+            </div>
+            
+            <!-- Profile Overview -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                <!-- Profile Card -->
+                <div class="bg-white rounded-xl shadow p-6">
+                    <div class="text-center mb-6">
+                        <div class="relative inline-block">
+                            <img id="profile-avatar" class="h-32 w-32 rounded-full mx-auto border-4 border-white shadow-lg" src="https://ui-avatars.com/api/?name=Admin&background=10b981&color=fff&size=128" alt="Profile">
+                            <button id="change-avatar" class="absolute bottom-2 right-2 bg-primary text-white p-2 rounded-full hover:bg-emerald-600">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        </div>
+                        <h3 id="profile-name" class="text-xl font-bold mt-4">Admin Bank Sampah</h3>
+                        <p id="profile-role" class="text-gray-600 mb-2">Administrator Utama</p>
+                        <div class="flex justify-center space-x-2">
+                            <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Aktif</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Online</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="bg-gray-100 p-2 rounded-lg mr-3">
+                                <i class="fas fa-envelope text-gray-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Email</p>
+                                <p id="profile-email" class="font-medium">admin@banksampah.id</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-gray-100 p-2 rounded-lg mr-3">
+                                <i class="fas fa-phone-alt text-gray-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Telepon</p>
+                                <p id="profile-phone" class="font-medium">(021) 1234-5678</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-gray-100 p-2 rounded-lg mr-3">
+                                <i class="fas fa-calendar-alt text-gray-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Bergabung Sejak</p>
+                                <p id="profile-join-date" class="font-medium">15 Maret 2023</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-gray-100 p-2 rounded-lg mr-3">
+                                <i class="fas fa-clock text-gray-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Login Terakhir</p>
+                                <p id="profile-last-login" class="font-medium">Hari ini, 09:30</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Account Stats -->
+                <div class="bg-white rounded-xl shadow p-6">
+                    <h3 class="text-lg font-bold mb-6">Statistik Akun</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700">Aktivitas Bulan Ini</span>
+                                <span class="font-bold">156 transaksi</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700">Nasabah Ditambahkan</span>
+                                <span class="font-bold">8 nasabah</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-secondary h-2 rounded-full" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700">Laporan Dihasilkan</span>
+                                <span class="font-bold">12 laporan</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-accent h-2 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                        <h4 class="font-bold mb-4">Aktivitas Terakhir</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center text-sm">
+                                <div class="bg-green-100 p-1 rounded mr-3">
+                                    <i class="fas fa-check text-green-600"></i>
+                                </div>
+                                <span>Menambahkan transaksi baru (TRX-20230520-005)</span>
+                                <span class="ml-auto text-gray-500">10:30</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <div class="bg-blue-100 p-1 rounded mr-3">
+                                    <i class="fas fa-user-plus text-blue-600"></i>
+                                </div>
+                                <span>Registrasi nasabah baru (NSB009)</span>
+                                <span class="ml-auto text-gray-500">09:15</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <div class="bg-purple-100 p-1 rounded mr-3">
+                                    <i class="fas fa-print text-purple-600"></i>
+                                </div>
+                                <span>Mencetak laporan bulanan</span>
+                                <span class="ml-auto text-gray-500">Kemarin</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-xl shadow p-6">
+                    <h3 class="text-lg font-bold mb-6">Aksi Cepat</h3>
+                    <div class="grid grid-cols-1 gap-3">
+                        <button id="btn-edit-profile" class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 text-left">
+                            <div class="bg-blue-100 p-2 rounded-lg mr-3">
+                                <i class="fas fa-user-edit text-blue-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium">Edit Profil</p>
+                                <p class="text-sm text-gray-500">Ubah data pribadi</p>
+                            </div>
+                        </button>
+                        <button id="btn-change-password" class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 text-left">
+                            <div class="bg-green-100 p-2 rounded-lg mr-3">
+                                <i class="fas fa-key text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium">Ubah Password</p>
+                                <p class="text-sm text-gray-500">Perbarui kata sandi</p>
+                            </div>
+                        </button>
+                        <button id="btn-notifications" class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 text-left">
+                            <div class="bg-yellow-100 p-2 rounded-lg mr-3">
+                                <i class="fas fa-bell text-yellow-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium">Notifikasi</p>
+                                <p class="text-sm text-gray-500">Kelola pemberitahuan</p>
+                            </div>
+                        </button>
+                        <button id="btn-backup-data" class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 text-left">
+                            <div class="bg-purple-100 p-2 rounded-lg mr-3">
+                                <i class="fas fa-database text-purple-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium">Backup Data</p>
+                                <p class="text-sm text-gray-500">Cadangkan data sistem</p>
+                            </div>
+                        </button>
+                        <button id="btn-system-settings" class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 text-left">
+                            <div class="bg-red-100 p-2 rounded-lg mr-3">
+                                <i class="fas fa-cogs text-red-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium">Pengaturan Sistem</p>
+                                <p class="text-sm text-gray-500">Konfigurasi aplikasi</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tabs for Profile Management -->
+            <div class="mb-6 border-b border-gray-200">
+                <ul class="flex flex-wrap -mb-px">
+                    <li class="mr-2">
+                        <button id="tab-profil" class="tab-profile active inline-block py-2 px-4 text-primary border-b-2 border-primary font-medium">Data Profil</button>
+                    </li>
+                    <li class="mr-2">
+                        <button id="tab-keamanan" class="tab-profile inline-block py-2 px-4 text-gray-500 hover:text-gray-700 font-medium">Keamanan</button>
+                    </li>
+                    <li class="mr-2">
+                        <button id="tab-pengaturan" class="tab-profile inline-block py-2 px-4 text-gray-500 hover:text-gray-700 font-medium">Pengaturan</button>
+                    </li>
+                    <li>
+                        <button id="tab-log" class="tab-profile inline-block py-2 px-4 text-gray-500 hover:text-gray-700 font-medium">Log Aktivitas</button>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Tab Content -->
+            <div id="tab-content">
+                <!-- Profile Data Tab (default) -->
+                <div id="content-profil" class="bg-white rounded-xl shadow p-6">
+                    <h3 class="text-lg font-bold mb-6">Edit Data Profil</h3>
+                    <form id="form-profile">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-700 mb-2">Nama Lengkap <span class="text-red-500">*</span></label>
+                                <input type="text" id="edit-nama" class="w-full px-4 py-2 border border-gray-300 rounded-lg" value="Admin Bank Sampah" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Email <span class="text-red-500">*</span></label>
+                                <input type="email" id="edit-email" class="w-full px-4 py-2 border border-gray-300 rounded-lg" value="admin@banksampah.id" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Telepon</label>
+                                <input type="tel" id="edit-telepon" class="w-full px-4 py-2 border border-gray-300 rounded-lg" value="(021) 1234-5678">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Jabatan</label>
+                                <input type="text" id="edit-jabatan" class="w-full px-4 py-2 border border-gray-300 rounded-lg" value="Administrator Utama">
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 mb-2">Alamat</label>
+                            <textarea id="edit-alamat" class="w-full px-4 py-2 border border-gray-300 rounded-lg" rows="3">Jl. Lingkungan Bersih No. 123, Kota Hijau</textarea>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="reset" class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 mr-2">Reset</button>
+                            <button type="submit" class="px-4 py-2 bg-primary hover:bg-emerald-600 text-white rounded-lg">Simpan Perubahan</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Security Tab (hidden by default) -->
+                <div id="content-keamanan" class="bg-white rounded-xl shadow p-6 hidden">
+                    <h3 class="text-lg font-bold mb-6">Pengaturan Keamanan</h3>
+                    <form id="form-security">
+                        <div class="mb-6">
+                            <h4 class="font-bold mb-4">Ubah Password</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Password Saat Ini <span class="text-red-500">*</span></label>
+                                    <input type="password" id="current-password" class="w-full px-4 py-2 border border-gray-300 rounded-lg" required>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Password Baru <span class="text-red-500">*</span></label>
+                                    <input type="password" id="new-password" class="w-full px-4 py-2 border border-gray-300 rounded-lg" required>
+                                    <p class="text-sm text-gray-500 mt-1">Minimal 8 karakter, kombinasi huruf dan angka</p>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Konfirmasi Password Baru <span class="text-red-500">*</span></label>
+                                    <input type="password" id="confirm-password" class="w-full px-4 py-2 border border-gray-300 rounded-lg" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-bold mb-4">Autentikasi Dua Faktor</h4>
+                            <div class="flex items-center">
+                                <div class="relative">
+                                    <input type="checkbox" id="two-factor" class="sr-only">
+                                    <div class="toggle-bg bg-gray-200 border border-gray-200 h-6 w-11 rounded-full"></div>
+                                </div>
+                                <label for="two-factor" class="ml-3 text-gray-700">Aktifkan autentikasi dua faktor</label>
+                            </div>
+                            <p class="text-sm text-gray-500 mt-2">Tambahkan lapisan keamanan ekstra dengan verifikasi via SMS atau aplikasi autentikator</p>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-bold mb-4">Session Aktif</h4>
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <div>
+                                        <p class="font-medium">Session Saat Ini</p>
+                                        <p class="text-sm text-gray-500">Browser: Chrome • Device: Windows PC</p>
+                                    </div>
+                                    <button type="button" class="text-red-600 hover:text-red-800 text-sm">Akhiri Session Lainnya</button>
+                                </div>
+                                <p class="text-sm text-gray-600">Login terakhir: Hari ini, 09:30 • IP: 192.168.1.100</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-4 py-2 bg-primary hover:bg-emerald-600 text-white rounded-lg">Simpan Pengaturan Keamanan</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Settings Tab (hidden by default) -->
+                <div id="content-pengaturan" class="bg-white rounded-xl shadow p-6 hidden">
+                    <h3 class="text-lg font-bold mb-6">Pengaturan Sistem</h3>
+                    <form id="form-settings">
+                        <div class="mb-6">
+                            <h4 class="font-bold mb-4">Tampilan & Bahasa</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Tema</label>
+                                    <select id="theme" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                                        <option value="light">Terang</option>
+                                        <option value="dark">Gelap</option>
+                                        <option value="auto">Sesuai Sistem</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Bahasa</label>
+                                    <select id="language" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                                        <option value="id">Bahasa Indonesia</option>
+                                        <option value="en">English</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-bold mb-4">Notifikasi</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="font-medium">Notifikasi Transaksi</p>
+                                        <p class="text-sm text-gray-500">Pemberitahuan saat ada transaksi baru</p>
+                                    </div>
+                                    <div class="relative">
+                                        <input type="checkbox" id="notif-transaksi" class="sr-only" checked>
+                                        <div class="toggle-bg bg-gray-200 border border-gray-200 h-6 w-11 rounded-full"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="font-medium">Notifikasi Laporan</p>
+                                        <p class="text-sm text-gray-500">Pengingat laporan harian/mingguan</p>
+                                    </div>
+                                    <div class="relative">
+                                        <input type="checkbox" id="notif-laporan" class="sr-only" checked>
+                                        <div class="toggle-bg bg-gray-200 border border-gray-200 h-6 w-11 rounded-full"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="font-medium">Notifikasi Email</p>
+                                        <p class="text-sm text-gray-500">Kirim notifikasi via email</p>
+                                    </div>
+                                    <div class="relative">
+                                        <input type="checkbox" id="notif-email" class="sr-only">
+                                        <div class="toggle-bg bg-gray-200 border border-gray-200 h-6 w-11 rounded-full"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-bold mb-4">Pengaturan Cetak</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Ukuran Kertas Struk</label>
+                                    <select id="paper-size" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                                        <option value="A4">A4</option>
+                                        <option value="A5" selected>A5</option>
+                                        <option value="thermal">Thermal (80mm)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Header Struk</label>
+                                    <input type="text" id="receipt-header" class="w-full px-4 py-2 border border-gray-300 rounded-lg" value="Bank Sampah Digital">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end">
+                            <button type="reset" class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 mr-2">Reset ke Default</button>
+                            <button type="submit" class="px-4 py-2 bg-primary hover:bg-emerald-600 text-white rounded-lg">Simpan Pengaturan</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Log Activity Tab (hidden by default) -->
+                <div id="content-log" class="bg-white rounded-xl shadow p-6 hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-bold">Log Aktivitas</h3>
+                        <button id="btn-clear-log" class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
+                            <i class="fas fa-trash-alt mr-2"></i>Hapus Log
+                        </button>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="text-left py-3 px-6 font-medium text-gray-700">Waktu</th>
+                                    <th class="text-left py-3 px-6 font-medium text-gray-700">Aktivitas</th>
+                                    <th class="text-left py-3 px-6 font-medium text-gray-700">Detail</th>
+                                    <th class="text-left py-3 px-6 font-medium text-gray-700">IP Address</th>
+                                </tr>
+                            </thead>
+                            <tbody id="log-activity">
+                                <!-- Data akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- System Info -->
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl shadow p-6">
+                    <h4 class="font-bold mb-4">Informasi Sistem</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Versi Aplikasi</span>
+                            <span class="font-medium">v1.2.0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Database</span>
+                            <span class="font-medium">LocalStorage</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Total Data</span>
+                            <span class="font-medium">156 transaksi, 24 nasabah</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Update Terakhir</span>
+                            <span class="font-medium">2 hari lalu</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow p-6">
+                    <h4 class="font-bold mb-4">Penyimpanan</h4>
+                    <div class="mb-4">
+                        <div class="flex justify-between mb-1">
+                            <span class="text-gray-700">Kapasitas Terpakai</span>
+                            <span class="font-medium">45%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-primary h-2 rounded-full" style="width: 45%"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm">
+                            <span>Data Transaksi</span>
+                            <span>8.2 MB</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span>Data Nasabah</span>
+                            <span>1.5 MB</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span>Backup & Log</span>
+                            <span>3.8 MB</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow p-6">
+                    <h4 class="font-bold mb-4">Support & Bantuan</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-2 rounded-lg mr-3">
+                                <i class="fas fa-question-circle text-blue-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium">Panduan Pengguna</p>
+                                <p class="text-sm text-gray-600">Pelajari cara menggunakan sistem</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-green-100 p-2 rounded-lg mr-3">
+                                <i class="fas fa-headset text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium">Hubungi Support</p>
+                                <p class="text-sm text-gray-600">admin@banksampah.id</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-yellow-100 p-2 rounded-lg mr-3">
+                                <i class="fas fa-bug text-yellow-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium">Laporkan Bug</p>
+                                <p class="text-sm text-gray-600">Kirim laporan bug atau saran</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Change Avatar -->
+    <div id="modal-avatar" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-lg max-w-md w-full mx-4">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold">Ubah Foto Profil</h3>
+                    <button id="close-avatar-modal" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div class="text-center mb-6">
+                    <img id="avatar-preview" class="h-40 w-40 rounded-full mx-auto border-4 border-white shadow-lg mb-4" src="https://ui-avatars.com/api/?name=Admin&background=10b981&color=fff&size=160" alt="Preview">
+                    <p class="text-gray-600 text-sm">Ukuran maksimal: 2MB. Format: JPG, PNG, GIF</p>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 mb-2">Upload Gambar Baru</label>
+                        <input type="file" id="avatar-upload" class="w-full px-4 py-2 border border-gray-300 rounded-lg" accept="image/*">
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button class="avatar-option p-2 border border-gray-300 rounded-lg hover:bg-gray-50" data-color="10b981">
+                            <div class="h-10 w-10 rounded-full mx-auto" style="background-color: #10b981;"></div>
+                        </button>
+                        <button class="avatar-option p-2 border border-gray-300 rounded-lg hover:bg-gray-50" data-color="3b82f6">
+                            <div class="h-10 w-10 rounded-full mx-auto" style="background-color: #3b82f6;"></div>
+                        </button>
+                        <button class="avatar-option p-2 border border-gray-300 rounded-lg hover:bg-gray-50" data-color="f59e0b">
+                            <div class="h-10 w-10 rounded-full mx-auto" style="background-color: #f59e0b;"></div>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex justify-end mt-6">
+                    <button id="cancel-avatar" class="px-4 py-2 text-gray-600 hover:text-gray-800 mr-2">Batal</button>
+                    <button id="save-avatar" class="px-4 py-2 bg-primary hover:bg-emerald-600 text-white rounded-lg">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load JavaScript -->
+    <script src="js/app.js"></script>
+    <script src="js/profile.js"></script>
+    <script>
+        // Initialize profile page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileSidebar = document.getElementById('mobile-sidebar');
+            const sidebarOverlay = document.getElementById('sidebar-overlay');
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileSidebar.classList.remove('hidden');
+                });
+            }
+            
+            if (sidebarOverlay) {
+                sidebarOverlay.addEventListener('click', function() {
+                    mobileSidebar.classList.add('hidden');
+                });
+            }
+            
+            // Load profile data
+            loadProfileData();
+            loadActivityLog();
+            
+            // Tab functionality
+            document.querySelectorAll('.tab-profile').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Get tab id
+                    const tabId = this.id.replace('tab-', '');
+                    
+                    // Remove active class from all tabs
+                    document.querySelectorAll('.tab-profile').forEach(t => {
+                        t.classList.remove('active', 'text-primary', 'border-primary');
+                        t.classList.add('text-gray-500');
+                    });
+                    
+                    // Add active class to clicked tab
+                    this.classList.add('active', 'text-primary', 'border-primary');
+                    this.classList.remove('text-gray-500');
+                    
+                    // Hide all tab contents
+                    document.querySelectorAll('#tab-content > div').forEach(content => {
+                        content.classList.add('hidden');
+                    });
+                    
+                    // Show selected tab content
+                    document.getElementById(`content-${tabId}`).classList.remove('hidden');
+                });
+            });
+            
+            // Quick action buttons
+            document.getElementById('btn-edit-profile').addEventListener('click', function() {
+                // Switch to profile tab
+                document.getElementById('tab-profil').click();
+            });
+            
+            document.getElementById('btn-change-password').addEventListener('click', function() {
+                // Switch to security tab
+                document.getElementById('tab-keamanan').click();
+            });
+            
+            document.getElementById('btn-notifications').addEventListener('click', function() {
+                // Switch to settings tab
+                document.getElementById('tab-pengaturan').click();
+            });
+            
+            document.getElementById('btn-backup-data').addEventListener('click', function() {
+                backupData();
+            });
+            
+            document.getElementById('btn-system-settings').addEventListener('click', function() {
+                // Switch to settings tab
+                document.getElementById('tab-pengaturan').click();
+            });
+            
+            // Avatar modal
+            const changeAvatarBtn = document.getElementById('change-avatar');
+            const avatarModal = document.getElementById('modal-avatar');
+            const closeAvatarModal = document.getElementById('close-avatar-modal');
+            const cancelAvatar = document.getElementById('cancel-avatar');
+            const saveAvatar = document.getElementById('save-avatar');
+            const avatarUpload = document.getElementById('avatar-upload');
+            const avatarPreview = document.getElementById('avatar-preview');
+            
+            changeAvatarBtn.addEventListener('click', function() {
+                avatarModal.classList.remove('hidden');
+                avatarModal.classList.add('flex');
+            });
+            
+            closeAvatarModal.addEventListener('click', function() {
+                avatarModal.classList.add('hidden');
+                avatarModal.classList.remove('flex');
+            });
+            
+            cancelAvatar.addEventListener('click', function() {
+                avatarModal.classList.add('hidden');
+                avatarModal.classList.remove('flex');
+            });
+            
+            // Avatar color options
+            document.querySelectorAll('.avatar-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const color = this.getAttribute('data-color');
+                    const name = document.getElementById('profile-name').textContent;
+                    avatarPreview.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=${color}&color=fff&size=160`;
+                });
+            });
+            
+            // Avatar upload preview
+            avatarUpload.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        avatarPreview.src = event.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // Save avatar
+            saveAvatar.addEventListener('click', function() {
+                const newAvatar = avatarPreview.src;
+                document.getElementById('profile-avatar').src = newAvatar;
+                
+                // Also update sidebar avatar
+                document.querySelectorAll('.user-avatar').forEach(avatar => {
+                    avatar.src = newAvatar;
+                });
+                
+                // Save to localStorage
+                const session = JSON.parse(localStorage.getItem('bankSampahSession') || '{}');
+                session.avatar = newAvatar;
+                localStorage.setItem('bankSampahSession', JSON.stringify(session));
+                
+                avatarModal.classList.add('hidden');
+                avatarModal.classList.remove('flex');
+                showNotification('Foto profil berhasil diubah!', 'success');
+            });
+            
+            // Close modal when clicking outside
+            avatarModal.addEventListener('click', function(e) {
+                if (e.target === avatarModal) {
+                    avatarModal.classList.add('hidden');
+                    avatarModal.classList.remove('flex');
+                }
+            });
+            
+            // Form submissions
+            document.getElementById('form-profile').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveProfileData();
+            });
+            
+            document.getElementById('form-security').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveSecuritySettings();
+            });
+            
+            document.getElementById('form-settings').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveSystemSettings();
+            });
+            
+            // Clear log button
+            document.getElementById('btn-clear-log').addEventListener('click', function() {
+                clearActivityLog();
+            });
+            
+            // Logout button
+            document.querySelector('.btn-logout').addEventListener('click', function(e) {
+                e.preventDefault();
+                showLogoutConfirmation();
+            });
+            
+            // Toggle switches
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const toggle = this.nextElementSibling;
+                    if (this.checked) {
+                        toggle.classList.remove('bg-gray-200');
+                        toggle.classList.add('bg-primary');
+                    } else {
+                        toggle.classList.remove('bg-primary');
+                        toggle.classList.add('bg-gray-200');
+                    }
+                });
+                
+                // Initialize toggle state
+                const toggle = checkbox.nextElementSibling;
+                if (checkbox.checked) {
+                    toggle.classList.add('bg-primary');
+                }
+            });
+        });
+        
+        // Load profile data
+        function loadProfileData() {
+            // Get user session
+            const session = JSON.parse(localStorage.getItem('bankSampahSession') || '{}');
+            
+            // Update profile info
+            document.getElementById('profile-name').textContent = session.name || 'Admin Bank Sampah';
+            document.getElementById('profile-role').textContent = session.role === 'admin' ? 'Administrator Utama' : 'Operator';
+            document.getElementById('profile-email').textContent = session.email || 'admin@banksampah.id';
+            
+            // Update avatar if exists
+            if (session.avatar) {
+                document.getElementById('profile-avatar').src = session.avatar;
+                document.querySelectorAll('.user-avatar').forEach(avatar => {
+                    avatar.src = session.avatar;
+                });
+            }
+            
+            // Update form fields
+            document.getElementById('edit-nama').value = session.name || 'Admin Bank Sampah';
+            document.getElementById('edit-email').value = session.email || 'admin@banksampah.id';
+            
+            // Load additional profile data from localStorage
+            const profileData = JSON.parse(localStorage.getItem('bankSampah_profile') || '{}');
+            
+            document.getElementById('edit-telepon').value = profileData.phone || '(021) 1234-5678';
+            document.getElementById('edit-jabatan').value = profileData.position || 'Administrator Utama';
+            document.getElementById('edit-alamat').value = profileData.address || 'Jl. Lingkungan Bersih No. 123, Kota Hijau';
+            
+            // Update displayed data
+            document.getElementById('profile-phone').textContent = profileData.phone || '(021) 1234-5678';
+            document.getElementById('profile-join-date').textContent = profileData.joinDate || '15 Maret 2023';
+            document.getElementById('profile-last-login').textContent = new Date().toLocaleString('id-ID', {
+                weekday: 'long',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            // Update last login time
+            const userData = getUserData();
+            if (userData && userData.loginTime) {
+                const loginTime = new Date(userData.loginTime);
+                const timeString = loginTime.toLocaleString('id-ID', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                document.getElementById('profile-last-login').textContent = `Hari ini, ${timeString}`;
+            }
+        }
+        
+        // Save profile data
+        function saveProfileData() {
+            // Get form values
+            const name = document.getElementById('edit-nama').value;
+            const email = document.getElementById('edit-email').value;
+            const phone = document.getElementById('edit-telepon').value;
+            const position = document.getElementById('edit-jabatan').value;
+            const address = document.getElementById('edit-alamat').value;
+            
+            // Validate
+            if (!name || !email) {
+                showNotification('Nama dan email harus diisi!', 'error');
+                return;
+            }
+            
+            // Save to localStorage
+            const profileData = {
+                name: name,
+                email: email,
+                phone: phone,
+                position: position,
+                address: address,
+                lastUpdated: new Date().toISOString()
+            };
+            
+            localStorage.setItem('bankSampah_profile', JSON.stringify(profileData));
+            
+            // Update session
+            const session = JSON.parse(localStorage.getItem('bankSampahSession') || '{}');
+            session.name = name;
+            session.email = email;
+            localStorage.setItem('bankSampahSession', JSON.stringify(session));
+            
+            // Update displayed data
+            document.getElementById('profile-name').textContent = name;
+            document.getElementById('profile-email').textContent = email;
+            document.getElementById('profile-phone').textContent = phone;
+            
+            // Update avatar with new name
+            document.getElementById('profile-avatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=10b981&color=fff&size=128`;
+            document.querySelectorAll('.user-avatar').forEach(avatar => {
+                avatar.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=10b981&color=fff`;
+            });
+            
+            showNotification('Profil berhasil diperbarui!', 'success');
+            
+            // Log activity
+            logActivity('Mengupdate profil admin', `Mengubah data profil: ${name}`);
+        }
+        
+        // Save security settings
+        function saveSecuritySettings() {
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            // Validate password change
+            if (currentPassword || newPassword || confirmPassword) {
+                if (!currentPassword) {
+                    showNotification('Harap masukkan password saat ini!', 'error');
+                    return;
+                }
+                
+                if (!newPassword) {
+                    showNotification('Harap masukkan password baru!', 'error');
+                    return;
+                }
+                
+                if (newPassword.length < 8) {
+                    showNotification('Password baru minimal 8 karakter!', 'error');
+                    return;
+                }
+                
+                if (newPassword !== confirmPassword) {
+                    showNotification('Konfirmasi password tidak cocok!', 'error');
+                    return;
+                }
+                
+                // In a real app, verify current password with backend
+                // For demo, we'll just check if it's not empty
+                
+                showNotification('Password berhasil diubah!', 'success');
+                
+                // Clear password fields
+                document.getElementById('current-password').value = '';
+                document.getElementById('new-password').value = '';
+                document.getElementById('confirm-password').value = '';
+                
+                // Log activity
+                logActivity('Mengubah password', 'Password admin berhasil diperbarui');
+            }
+            
+            // Save 2FA setting
+            const twoFactorEnabled = document.getElementById('two-factor').checked;
+            
+            showNotification('Pengaturan keamanan berhasil disimpan!', 'success');
+        }
+        
+        // Save system settings
+        function saveSystemSettings() {
+            const theme = document.getElementById('theme').value;
+            const language = document.getElementById('language').value;
+            const paperSize = document.getElementById('paper-size').value;
+            const receiptHeader = document.getElementById('receipt-header').value;
+            
+            // Save to localStorage
+            const settings = {
+                theme: theme,
+                language: language,
+                paperSize: paperSize,
+                receiptHeader: receiptHeader,
+                notifications: {
+                    transaksi: document.getElementById('notif-transaksi').checked,
+                    laporan: document.getElementById('notif-laporan').checked,
+                    email: document.getElementById('notif-email').checked
+                }
+            };
+            
+            localStorage.setItem('bankSampah_settings', JSON.stringify(settings));
+            
+            // Apply theme if changed
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+            
+            showNotification('Pengaturan sistem berhasil disimpan!', 'success');
+            
+            // Log activity
+            logActivity('Mengupdate pengaturan sistem', `Tema: ${theme}, Bahasa: ${language}`);
+        }
+        
+        // Load activity log
+        function loadActivityLog() {
+            const logData = JSON.parse(localStorage.getItem('bankSampah_activity_log') || '[]');
+            const tableBody = document.getElementById('log-activity');
+            tableBody.innerHTML = '';
+            
+            // Sort by timestamp (newest first)
+            const sortedLog = logData.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            // Show only last 10 entries
+            const displayLog = sortedLog.slice(0, 10);
+            
+            if (displayLog.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="py-8 text-center text-gray-500">
+                            <i class="fas fa-clipboard-list text-3xl mb-2 block"></i>
+                            <p>Belum ada aktivitas yang tercatat.</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            displayLog.forEach(entry => {
+                const time = new Date(entry.timestamp);
+                const formattedTime = time.toLocaleString('id-ID', {
+                    day: '2-digit',
+                    month: 'short',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                const row = document.createElement('tr');
+                row.className = 'border-b hover:bg-gray-50';
+                row.innerHTML = `
+                    <td class="py-3 px-6">${formattedTime}</td>
+                    <td class="py-3 px-6">${entry.action}</td>
+                    <td class="py-3 px-6">${entry.details || '-'}</td>
+                    <td class="py-3 px-6">${entry.ip || '192.168.1.100'}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Log activity
+        function logActivity(action, details = '') {
+            const logEntry = {
+                timestamp: new Date().toISOString(),
+                action: action,
+                details: details,
+                ip: '192.168.1.100' // In a real app, get from server
+            };
+            
+            const logData = JSON.parse(localStorage.getItem('bankSampah_activity_log') || '[]');
+            logData.push(logEntry);
+            
+            // Keep only last 50 entries
+            if (logData.length > 50) {
+                logData.shift();
+            }
+            
+            localStorage.setItem('bankSampah_activity_log', JSON.stringify(logData));
+            
+            // Reload log display if on log tab
+            if (!document.getElementById('content-log').classList.contains('hidden')) {
+                loadActivityLog();
+            }
+        }
+        
+        // Clear activity log
+        function clearActivityLog() {
+            if (confirm('Apakah Anda yakin ingin menghapus semua log aktivitas?')) {
+                localStorage.removeItem('bankSampah_activity_log');
+                loadActivityLog();
+                showNotification('Log aktivitas berhasil dihapus!', 'success');
+            }
+        }
+        
+        // Backup data
+        function backupData() {
+            showNotification('Membuat backup data...', 'info');
+            
+            setTimeout(() => {
+                // Collect all data
+                const backup = {
+                    timestamp: new Date().toISOString(),
+                    nasabah: JSON.parse(localStorage.getItem('bankSampah_nasabah') || '[]'),
+                    jenisBarang: JSON.parse(localStorage.getItem('bankSampah_jenisBarang') || '[]'),
+                    transaksi: JSON.parse(localStorage.getItem('bankSampah_transaksi') || '[]'),
+                    profile: JSON.parse(localStorage.getItem('bankSampah_profile') || '{}'),
+                    settings: JSON.parse(localStorage.getItem('bankSampah_settings') || '{}')
+                };
+                
+                // Create and download backup file
+                const dataStr = JSON.stringify(backup, null, 2);
+                const dataBlob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(dataBlob);
+                
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `backup-bank-sampah-${new Date().toISOString().slice(0,10)}.json`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                showNotification('Backup data berhasil dibuat!', 'success');
+                
+                // Log activity
+                logActivity('Membuat backup data', 'Backup seluruh data sistem');
+            }, 1000);
+        }
+        
+        // Get user data
+        function getUserData() {
+            const session = localStorage.getItem('bankSampahSession');
+            if (session) {
+                return JSON.parse(session);
+            }
+            return null;
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            let bgColor = 'bg-blue-500';
+            
+            if (type === 'success') bgColor = 'bg-green-500';
+            if (type === 'warning') bgColor = 'bg-yellow-500';
+            if (type === 'error') bgColor = 'bg-red-500';
+            
+            notification.className = `${bgColor} text-white px-6 py-4 rounded-lg shadow-lg max-w-sm fixed top-4 right-4 z-50`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} mr-3"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Show logout confirmation
+        function showLogoutConfirmation() {
+            const modalHTML = `
+                <div id="logout-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+                    <div class="bg-white rounded-xl shadow-lg max-w-sm w-full mx-4">
+                        <div class="p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="p-2 bg-blue-100 rounded-lg mr-3">
+                                    <i class="fas fa-sign-out-alt text-blue-600 text-xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">Konfirmasi Logout</h3>
+                            </div>
+                            <p class="text-gray-700 mb-6">Apakah Anda yakin ingin logout dari sistem?</p>
+                            <div class="flex justify-end space-x-2">
+                                <button id="cancel-logout" class="px-4 py-2 border border-gray-300 rounded-lg">Batal</button>
+                                <button id="confirm-logout" class="px-4 py-2 bg-primary text-white rounded-lg">Ya, Logout</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Add modal to body
+            const modalDiv = document.createElement('div');
+            modalDiv.innerHTML = modalHTML;
+            document.body.appendChild(modalDiv);
+            
+            // Event listeners
+            document.getElementById('cancel-logout').addEventListener('click', function() {
+                document.body.removeChild(modalDiv);
+            });
+            
+            document.getElementById('confirm-logout').addEventListener('click', function() {
+                // Clear session and redirect to login
+                localStorage.removeItem('bankSampahSession');
+                window.location.href = 'login.html';
+            });
+            
+            // Close modal when clicking outside
+            modalDiv.addEventListener('click', function(e) {
+                if (e.target.id === 'logout-modal') {
+                    document.body.removeChild(modalDiv);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

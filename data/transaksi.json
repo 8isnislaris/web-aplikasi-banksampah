@@ -1,0 +1,47 @@
+[
+    {
+        "id": "transaksi_001",
+        "nasabahId": "nasabah_001",
+        "barangId": "barang_001",
+        "jumlah": 10,
+        "tanggal": "2024-02-15",
+        "tipe": "setor",
+        "tanggalBuat": "2024-02-15"
+    },
+    {
+        "id": "transaksi_002",
+        "nasabahId": "nasabah_002",
+        "barangId": "barang_002",
+        "jumlah": 5,
+        "tanggal": "2024-02-16",
+        "tipe": "setor",
+        "tanggalBuat": "2024-02-16"
+    },
+    {
+        "id": "transaksi_003",
+        "nasabahId": "nasabah_003",
+        "barangId": "barang_003",
+        "jumlah": 2,
+        "tanggal": "2024-02-17",
+        "tipe": "setor",
+        "tanggalBuat": "2024-02-17"
+    },
+    {
+        "id": "transaksi_004",
+        "nasabahId": "nasabah_001",
+        "barangId": "barang_004",
+        "jumlah": 8,
+        "tanggal": "2024-02-18",
+        "tipe": "tarik",
+        "tanggalBuat": "2024-02-18"
+    },
+    {
+        "id": "transaksi_005",
+        "nasabahId": "nasabah_002",
+        "barangId": "barang_005",
+        "jumlah": 1,
+        "tanggal": "2024-02-19",
+        "tipe": "setor",
+        "tanggalBuat": "2024-02-19"
+    }
+]

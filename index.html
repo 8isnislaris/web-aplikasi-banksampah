@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Bank Sampah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10b981',
+                        secondary: '#3b82f6',
+                        accent: '#f59e0b'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<script>
+    // Cek login status
+    document.addEventListener('DOMContentLoaded', function() {
+        const session = localStorage.getItem('bankSampahSession');
+        
+        if (!session) {
+            window.location.href = 'login.html';
+        } else {
+            try {
+                const sessionData = JSON.parse(session);
+                if (!sessionData.isLoggedIn) {
+                    window.location.href = 'login.html';
+                }
+            } catch (e) {
+                window.location.href = 'login.html';
+            }
+        }
+    });
+</script>
+
+<body class="bg-gray-100">
+    <!-- Sidebar Navigation -->
+    <div class="flex h-screen">
+        <aside class="w-64 bg-gray-800 text-white md:block hidden">
+            <div class="p-6">
+                <h1 class="text-2xl font-bold"><i class="fas fa-recycle mr-2"></i>Bank Sampah</h1>
+                <p class="text-gray-400 text-sm mt-2">Dashboard Admin</p>
+            </div>
+            <nav class="mt-6">
+                <a href="index.html" class="block py-3 px-6 bg-primary hover:bg-emerald-600">
+                    <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
+                </a>
+                <a href="nasabah.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-users mr-3"></i> Data Nasabah
+                </a>
+                <a href="jenis-barang.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-boxes mr-3"></i> Jenis Barang
+                </a>
+                <a href="transaksi.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-exchange-alt mr-3"></i> Transaksi
+                </a>
+                <a href="laporan.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-chart-bar mr-3"></i> Laporan
+                </a>
+                <a href="profile.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-user-circle mr-3"></i> Profil Admin
+                </a>
+            </nav>
+            <div class="absolute bottom-0 w-64 p-6 border-t border-gray-700">
+                <div class="flex items-center mb-4">
+                    <img class="h-10 w-10 rounded-full" src="https://ui-avatars.com/api/?name=Admin&background=10b981&color=fff" alt="Admin">
+                    <div class="ml-3">
+                        <p class="font-medium user-name">Admin Bank Sampah</p>
+                        <p class="text-sm text-gray-400 user-role">Administrator</p>
+                        <p class="text-xs text-gray-500">Login: <span class="login-time"></span></p>
+                    </div>
+                </div>
+            </div>
+        <button class="btn-logout w-full bg-gray-700 hover:bg-gray-600 text-white py-2 rounded-lg text-sm">
+        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+    </button>
+</div>
+
+        </aside>
+
+        <!-- Mobile Header -->
+        <div class="md:hidden fixed top-0 left-0 right-0 bg-gray-800 text-white p-4 z-10">
+            <div class="flex justify-between items-center">
+                <h1 class="text-xl font-bold"><i class="fas fa-recycle mr-2"></i>Bank Sampah</h1>
+                <button id="mobile-menu-btn" class="text-white">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Sidebar -->
+        <div id="mobile-sidebar" class="md:hidden fixed inset-0 z-20 hidden">
+            <div class="absolute inset-0 bg-black bg-opacity-50" id="sidebar-overlay"></div>
+            <div class="absolute left-0 top-0 bottom-0 w-64 bg-gray-800 text-white">
+                <div class="p-6">
+                    <h1 class="text-2xl font-bold"><i class="fas fa-recycle mr-2"></i>Bank Sampah</h1>
+                    <p class="text-gray-400 text-sm mt-2">Dashboard Admin</p>
+                </div>
+                <nav class="mt-6">
+                    <a href="index.html" class="block py-3 px-6 bg-primary hover:bg-emerald-600">
+                        <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
+                    </a>
+                    <a href="nasabah.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-users mr-3"></i> Data Nasabah
+                    </a>
+                    <a href="jenis-barang.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-boxes mr-3"></i> Jenis Barang
+                    </a>
+                    <a href="transaksi.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-exchange-alt mr-3"></i> Transaksi
+                    </a>
+                    <a href="laporan.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-chart-bar mr-3"></i> Laporan
+                    </a>
+                    <a href="profile.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-user-circle mr-3"></i> Profil Admin
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto p-4 md:p-8 mt-16 md:mt-0">
+            <div class="mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Dashboard Admin</h2>
+                <p class="text-gray-600">Kelola data bank sampah dengan mudah</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-xl shadow p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-blue-100 rounded-lg">
+                            <i class="fas fa-users text-blue-600 text-2xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-500">Total Nasabah</p>
+                            <h3 class="text-2xl font-bold" id="total-nasabah">24</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-green-100 rounded-lg">
+                            <i class="fas fa-boxes text-green-600 text-2xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-500">Jenis Barang</p>
+                            <h3 class="text-2xl font-bold" id="total-jenis-barang">8</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-purple-100 rounded-lg">
+                            <i class="fas fa-exchange-alt text-purple-600 text-2xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-500">Transaksi Bulan Ini</p>
+                            <h3 class="text-2xl font-bold" id="total-transaksi">156</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-yellow-100 rounded-lg">
+                            <i class="fas fa-coins text-yellow-600 text-2xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-500">Total Nilai Sampah</p>
+                            <h3 class="text-2xl font-bold">Rp 8.4 Jt</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow p-6">
+                    <h3 class="text-xl font-bold mb-6">Aksi Cepat</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <a href="nasabah.html" class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                            <div class="p-3 bg-blue-100 rounded-lg mr-4">
+                                <i class="fas fa-user-plus text-blue-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium">Tambah Nasabah</p>
+                                <p class="text-sm text-gray-500">Registrasi nasabah baru</p>
+                            </div>
+                        </a>
+                        <a href="transaksi.html" class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                            <div class="p-3 bg-green-100 rounded-lg mr-4">
+                                <i class="fas fa-weight text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium">Input Transaksi</p>
+                                <p class="text-sm text-gray-500">Catat penimbangan sampah</p>
+                            </div>
+                        </a>
+                        <a href="jenis-barang.html" class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                            <div class="p-3 bg-purple-100 rounded-lg mr-4">
+                                <i class="fas fa-box text-purple-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium">Tambah Jenis Barang</p>
+                                <p class="text-sm text-gray-500">Tambah kategori sampah</p>
+                            </div>
+                        </a>
+                        <a href="laporan.html" class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                            <div class="p-3 bg-yellow-100 rounded-lg mr-4">
+                                <i class="fas fa-chart-line text-yellow-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium">Lihat Laporan</p>
+                                <p class="text-sm text-gray-500">Analisis data bank sampah</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="bg-white rounded-xl shadow p-6">
+                    <h3 class="text-xl font-bold mb-6">Transaksi Terbaru</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left py-3">Nasabah</th>
+                                    <th class="text-left py-3">Jenis</th>
+                                    <th class="text-left py-3">Berat</th>
+                                    <th class="text-left py-3">Nilai</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-transactions">
+                                <!-- Data transaksi akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-6 text-center">
+                        <a href="transaksi.html" class="text-primary hover:underline">Lihat semua transaksi</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Info -->
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-r from-primary to-emerald-500 text-white rounded-xl shadow p-6">
+                    <h4 class="text-lg font-bold mb-2">Alur Kerja</h4>
+                    <p class="text-sm">1. Registrasi nasabah → 2. Penimbangan → 3. Klasifikasi → 4. Pencatatan → 5. Pembayaran</p>
+                </div>
+                <div class="bg-gradient-to-r from-secondary to-blue-500 text-white rounded-xl shadow p-6">
+                    <h4 class="text-lg font-bold mb-2">Manfaat Bank Sampah</h4>
+                    <p class="text-sm">Mengurangi sampah, meningkatkan ekonomi, dan menciptakan lingkungan bersih.</p>
+                </div>
+                <div class="bg-gradient-to-r from-accent to-yellow-500 text-white rounded-xl shadow p-6">
+                    <h4 class="text-lg font-bold mb-2">Tips</h4>
+                    <p class="text-sm">Pastikan sampah sudah bersih dan dikelompokkan sesuai jenis untuk nilai terbaik.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Load JavaScript -->
+    <script src="js/app.js"></script>
+    <script>
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileSidebar = document.getElementById('mobile-sidebar');
+            const sidebarOverlay = document.getElementById('sidebar-overlay');
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileSidebar.classList.remove('hidden');
+                });
+            }
+            
+            if (sidebarOverlay) {
+                sidebarOverlay.addEventListener('click', function() {
+                    mobileSidebar.classList.add('hidden');
+                });
+            }
+            
+            // Load recent transactions
+            loadRecentTransactions();
+            
+            // Update stats
+            updateDashboardStats();
+        });
+        
+        function loadRecentTransactions() {
+            const transactions = [
+                { nasabah: "Ahmad Sanusi", jenis: "Plastik PET", berat: "5.2 kg", nilai: "Rp 26.000" },
+                { nasabah: "Siti Rahayu", jenis: "Kertas Koran", berat: "3.8 kg", nilai: "Rp 11.400" },
+                { nasabah: "Budi Santoso", jenis: "Kaleng Aluminium", berat: "2.5 kg", nilai: "Rp 20.000" },
+                { nasabah: "Maya Indah", jenis: "Botol Kaca", berat: "4.1 kg", nilai: "Rp 16.400" },
+                { nasabah: "Rudi Hartono", jenis: "Plastik HDPE", berat: "6.7 kg", nilai: "Rp 40.200" }
+            ];
+            
+            const tableBody = document.getElementById('recent-transactions');
+            tableBody.innerHTML = '';
+            
+            transactions.forEach(trans => {
+                const row = document.createElement('tr');
+                row.className = 'border-b hover:bg-gray-50';
+                row.innerHTML = `
+                    <td class="py-3">${trans.nasabah}</td>
+                    <td class="py-3">${trans.jenis}</td>
+                    <td class="py-3">${trans.berat}</td>
+                    <td class="py-3 font-medium">${trans.nilai}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        function updateDashboardStats() {
+            // Simulasi data statistik
+            document.getElementById('total-nasabah').textContent = '24';
+            document.getElementById('total-jenis-barang').textContent = '8';
+            document.getElementById('total-transaksi').textContent = '156';
+        }
+    </script>
+</body>
+</html>

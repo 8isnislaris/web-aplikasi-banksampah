@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan - Bank Sampah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10b981',
+                        secondary: '#3b82f6',
+                        accent: '#f59e0b'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar Navigation -->
+    <div class="flex h-screen">
+        <aside class="w-64 bg-gray-800 text-white md:block hidden">
+            <div class="p-6">
+                <h1 class="text-2xl font-bold"><i class="fas fa-recycle mr-2"></i>Bank Sampah</h1>
+                <p class="text-gray-400 text-sm mt-2">Dashboard Admin</p>
+            </div>
+            <nav class="mt-6">
+                <a href="index.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
+                </a>
+                <a href="nasabah.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-users mr-3"></i> Data Nasabah
+                </a>
+                <a href="jenis-barang.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-boxes mr-3"></i> Jenis Barang
+                </a>
+                <a href="transaksi.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-exchange-alt mr-3"></i> Transaksi
+                </a>
+                <a href="laporan.html" class="block py-3 px-6 bg-primary hover:bg-emerald-600">
+                    <i class="fas fa-chart-bar mr-3"></i> Laporan
+                </a>
+                <a href="profile.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-user-circle mr-3"></i> Profil Admin
+                </a>
+            </nav>
+            <div class="absolute bottom-0 w-64 p-6 border-t border-gray-700">
+                <div class="flex items-center mb-4">
+                    <img class="h-10 w-10 rounded-full user-avatar" src="https://ui-avatars.com/api/?name=Admin&background=10b981&color=fff" alt="Admin">
+                    <div class="ml-3">
+                        <p class="font-medium user-name">Admin Bank Sampah</p>
+                        <p class="text-sm text-gray-400 user-role">Administrator</p>
+                    </div>
+                </div>
+                <button class="btn-logout w-full bg-gray-700 hover:bg-gray-600 text-white py-2 rounded-lg text-sm">
+                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Mobile Header -->
+        <div class="md:hidden fixed top-0 left-0 right-0 bg-gray-800 text-white p-4 z-10">
+            <div class="flex justify-between items-center">
+                <h1 class="text-xl font-bold"><i class="fas fa-recycle mr-2"></i>Bank Sampah</h1>
+                <button id="mobile-menu-btn" class="text-white">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Sidebar -->
+        <div id="mobile-sidebar" class="md:hidden fixed inset-0 z-20 hidden">
+            <div class="absolute inset-0 bg-black bg-opacity-50" id="sidebar-overlay"></div>
+            <div class="absolute left-0 top-0 bottom-0 w-64 bg-gray-800 text-white">
+                <div class="p-6">
+                    <h1 class="text-2xl font-bold"><i class="fas fa-recycle mr-2"></i>Bank Sampah</h1>
+                    <p class="text-gray-400 text-sm mt-2">Dashboard Admin</p>
+                </div>
+                <nav class="mt-6">
+                    <a href="index.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
+                    </a>
+                    <a href="nasabah.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-users mr-3"></i> Data Nasabah
+                    </a>
+                    <a href="jenis-barang.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-boxes mr-3"></i> Jenis Barang
+                    </a>
+                    <a href="transaksi.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-exchange-alt mr-3"></i> Transaksi
+                    </a>
+                    <a href="laporan.html" class="block py-3 px-6 bg-primary hover:bg-emerald-600">
+                        <i class="fas fa-chart-bar mr-3"></i> Laporan
+                    </a>
+                    <a href="profile.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-user-circle mr-3"></i> Profil Admin
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto p-4 md:p-8 mt-16 md:mt-0">
+            <!-- Header Section -->
+            <div class="mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Laporan & Analisis</h2>
+                <p class="text-gray-600">Analisis data dan laporan kinerja bank sampah</p>
+            </div>
+            
+            <!-- Filter Laporan -->
+            <div class="bg-white rounded-xl shadow p-6 mb-8">
+                <h3 class="text-lg font-bold mb-4">Filter Laporan</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-gray-700 mb-2">Jenis Laporan</label>
+                        <select id="jenis-laporan" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                            <option value="harian">Harian</option>
+                            <option value="mingguan">Mingguan</option>
+                            <option value="bulanan" selected>Bulanan</option>
+                            <option value="tahunan">Tahunan</option>
+                            <option value="custom">Custom Range</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Bulan</label>
+                        <select id="filter-bulan" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                            <option value="01">Januari</option>
+                            <option value="02">Februari</option>
+                            <option value="03">Maret</option>
+                            <option value="04">April</option>
+                            <option value="05">Mei</option>
+                            <option value="06">Juni</option>
+                            <option value="07">Juli</option>
+                            <option value="08">Agustus</option>
+                            <option value="09">September</option>
+                            <option value="10">Oktober</option>
+                            <option value="11">November</option>
+                            <option value="12">Desember</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Tahun</label>
+                        <select id="filter-tahun" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                            <option value="2022">2022</option>
+                            <option value="2023" selected>2023</option>
+                            <option value="2024">2024</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">&nbsp;</label>
+                        <button id="btn-generate-laporan" class="w-full bg-primary hover:bg-emerald-600 text-white px-4 py-2 rounded-lg">
+                            <i class="fas fa-chart-bar mr-2"></i>Generate Laporan
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Custom Date Range (hidden by default) -->
+                <div id="custom-range" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 hidden">
+                    <div>
+                        <label class="block text-gray-700 mb-2">Dari Tanggal</label>
+                        <input type="date" id="date-from" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Sampai Tanggal</label>
+                        <input type="date" id="date-to" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Statistik Ringkasan -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-xl shadow p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-blue-100 rounded-lg">
+                            <i class="fas fa-exchange-alt text-blue-600 text-2xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-500">Total Transaksi</p>
+                            <h3 class="text-2xl font-bold" id="total-transaksi-laporan">156</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-green-100 rounded-lg">
+                            <i class="fas fa-coins text-green-600 text-2xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-500">Total Nilai</p>
+                            <h3 class="text-2xl font-bold" id="total-nilai-laporan">Rp 8.4 Jt</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-purple-100 rounded-lg">
+                            <i class="fas fa-weight text-purple-600 text-2xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-500">Total Berat</p>
+                            <h3 class="text-2xl font-bold" id="total-berat-laporan">1.2 Ton</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-yellow-100 rounded-lg">
+                            <i class="fas fa-users text-yellow-600 text-2xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-500">Nasabah Aktif</p>
+                            <h3 class="text-2xl font-bold" id="nasabah-aktif-laporan">24</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Chart 1: Transaksi per Bulan -->
+                <div class="bg-white rounded-xl shadow p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-bold">Transaksi per Bulan</h3>
+                        <div class="flex space-x-2">
+                            <button class="px-3 py-1 text-xs bg-gray-100 rounded-lg">Bulanan</button>
+                            <button class="px-3 py-1 text-xs bg-gray-100 rounded-lg">Tahunan</button>
+                        </div>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="transaksiChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Chart 2: Jenis Sampah Terbanyak -->
+                <div class="bg-white rounded-xl shadow p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-bold">Jenis Sampah Terbanyak</h3>
+                        <div class="text-gray-500 text-sm">Berdasarkan Berat</div>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="jenisSampahChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tabel Laporan Detail -->
+            <div class="bg-white rounded-xl shadow overflow-hidden mb-8">
+                <div class="p-6 border-b border-gray-200">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold">Detail Transaksi</h3>
+                        <div class="flex space-x-2">
+                            <button id="btn-export-excel" class="px-4 py-2 border border-green-500 text-green-600 hover:bg-green-50 rounded-lg">
+                                <i class="fas fa-file-excel mr-2"></i>Excel
+                            </button>
+                            <button id="btn-export-pdf" class="px-4 py-2 border border-red-500 text-red-600 hover:bg-red-50 rounded-lg">
+                                <i class="fas fa-file-pdf mr-2"></i>PDF
+                            </button>
+                            <button id="btn-print-laporan" class="px-4 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50 rounded-lg">
+                                <i class="fas fa-print mr-2"></i>Print
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">Tanggal</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">No. Transaksi</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">Nasabah</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">Jenis Sampah</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">Berat (kg)</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">Harga/kg</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="detail-laporan">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-4 border-t border-gray-200">
+                    <div class="flex justify-between items-center">
+                        <div class="text-gray-600">
+                            Menampilkan <span id="start-row">1</span>-<span id="end-row">10</span> dari <span id="total-rows">156</span> transaksi
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-50"><i class="fas fa-chevron-left"></i></button>
+                            <button class="px-3 py-1 bg-primary text-white rounded-lg">1</button>
+                            <button class="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-50">2</button>
+                            <button class="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-50">3</button>
+                            <button class="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-50"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Analisis Profit -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                <!-- Profit Margin -->
+                <div class="bg-white rounded-xl shadow p-6">
+                    <h3 class="text-lg font-bold mb-4">Analisis Profit Margin</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-gray-700">Rata-rata Margin</span>
+                                <span class="font-bold">25.4%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-600 h-2 rounded-full" style="width: 25%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-gray-700">Margin Tertinggi</span>
+                                <span class="font-bold">37.8% (Tembaga)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: 38%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-gray-700">Margin Terendah</span>
+                                <span class="font-bold">16.7% (Kardus)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-yellow-500 h-2 rounded-full" style="width: 17%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Top 5 Nasabah -->
+                <div class="bg-white rounded-xl shadow p-6">
+                    <h3 class="text-lg font-bold mb-4">Top 5 Nasabah</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold mr-3">1</div>
+                                <div>
+                                    <p class="font-medium">Ahmad Sanusi</p>
+                                    <p class="text-sm text-gray-500">12 transaksi</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold">Rp 425.000</p>
+                                <p class="text-sm text-gray-500">85 kg</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center text-white font-bold mr-3">2</div>
+                                <div>
+                                    <p class="font-medium">Siti Rahayu</p>
+                                    <p class="text-sm text-gray-500">10 transaksi</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold">Rp 380.500</p>
+                                <p class="text-sm text-gray-500">76 kg</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center text-white font-bold mr-3">3</div>
+                                <div>
+                                    <p class="font-medium">Budi Santoso</p>
+                                    <p class="text-sm text-gray-500">8 transaksi</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold">Rp 312.750</p>
+                                <p class="text-sm text-gray-500">62 kg</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Rekomendasi -->
+                <div class="bg-white rounded-xl shadow p-6">
+                    <h3 class="text-lg font-bold mb-4">Rekomendasi</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-2 rounded-lg mr-3">
+                                <i class="fas fa-lightbulb text-blue-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium">Tingkatkan Koleksi Plastik</p>
+                                <p class="text-sm text-gray-600">Permintaan plastik PET naik 15% bulan ini</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-green-100 p-2 rounded-lg mr-3">
+                                <i class="fas fa-chart-line text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium">Optimalkan Harga Tembaga</p>
+                                <p class="text-sm text-gray-600">Harga pasar tembaik naik 8% bulan depan</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-yellow-100 p-2 rounded-lg mr-3">
+                                <i class="fas fa-users text-yellow-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium">Program Loyalitas Nasabah</p>
+                                <p class="text-sm text-gray-600">Rata-rata transaksi nasabah loyal 40% lebih tinggi</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Load JavaScript -->
+    <script src="js/app.js"></script>
+    <script src="js/laporan.js"></script>
+    <script>
+        // Initialize laporan page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileSidebar = document.getElementById('mobile-sidebar');
+            const sidebarOverlay = document.getElementById('sidebar-overlay');
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileSidebar.classList.remove('hidden');
+                });
+            }
+            
+            if (sidebarOverlay) {
+                sidebarOverlay.addEventListener('click', function() {
+                    mobileSidebar.classList.add('hidden');
+                });
+            }
+            
+            // Initialize charts
+            initializeCharts();
+            
+            // Load report data
+            loadReportData();
+            
+            // Set default bulan to current month
+            const currentMonth = new Date().getMonth() + 1;
+            document.getElementById('filter-bulan').value = currentMonth.toString().padStart(2, '0');
+            
+            // Show/hide custom date range
+            document.getElementById('jenis-laporan').addEventListener('change', function() {
+                const customRange = document.getElementById('custom-range');
+                if (this.value === 'custom') {
+                    customRange.classList.remove('hidden');
+                } else {
+                    customRange.classList.add('hidden');
+                }
+            });
+            
+            // Generate report button
+            document.getElementById('btn-generate-laporan').addEventListener('click', function() {
+                generateReport();
+            });
+            
+            // Export buttons
+            document.getElementById('btn-export-excel').addEventListener('click', function() {
+                exportToExcel();
+            });
+            
+            document.getElementById('btn-export-pdf').addEventListener('click', function() {
+                exportToPDF();
+            });
+            
+            document.getElementById('btn-print-laporan').addEventListener('click', function() {
+                printReport();
+            });
+            
+            // Logout button
+            document.querySelector('.btn-logout').addEventListener('click', function(e) {
+                e.preventDefault();
+                showLogoutConfirmation();
+            });
+        });
+        
+        // Initialize charts
+        function initializeCharts() {
+            // Chart 1: Transaksi per Bulan
+            const ctx1 = document.getElementById('transaksiChart').getContext('2d');
+            window.transaksiChart = new Chart(ctx1, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+                    datasets: [{
+                        label: 'Jumlah Transaksi',
+                        data: [42, 38, 45, 52, 48, 56, 62, 58, 65, 72, 68, 75],
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                display: true,
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            },
+                            ticks: {
+                                stepSize: 10
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Chart 2: Jenis Sampah Terbanyak
+            const ctx2 = document.getElementById('jenisSampahChart').getContext('2d');
+            window.jenisSampahChart = new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Plastik PET', 'Plastik HDPE', 'Kertas Koran', 'Kardus', 'Kaleng', 'Botol Kaca', 'Besi', 'Tembaga'],
+                    datasets: [{
+                        data: [25, 18, 15, 12, 10, 8, 7, 5],
+                        backgroundColor: [
+                            '#10b981', '#3b82f6', '#f59e0b', '#8b5cf6', 
+                            '#ef4444', '#06b6d4', '#84cc16', '#f97316'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true,
+                                pointStyle: 'circle'
+                            }
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+        }
+        
+        // Load report data
+        function loadReportData() {
+            // Load data from localStorage
+            const transaksiData = JSON.parse(localStorage.getItem('bankSampah_transaksi') || '[]');
+            const nasabahData = JSON.parse(localStorage.getItem('bankSampah_nasabah') || '[]');
+            const jenisBarangData = JSON.parse(localStorage.getItem('bankSampah_jenisBarang') || '[]');
+            
+            // Calculate summary stats
+            let totalTransaksi = transaksiData.length;
+            let totalNilai = 0;
+            let totalBerat = 0;
+            
+            transaksiData.forEach(transaksi => {
+                totalNilai += transaksi.total;
+                transaksi.items.forEach(item => {
+                    totalBerat += item.berat;
+                });
+            });
+            
+            // Update summary stats
+            document.getElementById('total-transaksi-laporan').textContent = totalTransaksi;
+            document.getElementById('total-nilai-laporan').textContent = `Rp ${totalNilai.toLocaleString('id-ID')}`;
+            document.getElementById('total-berat-laporan').textContent = `${(totalBerat / 1000).toFixed(1)} Ton`;
+            document.getElementById('nasabah-aktif-laporan').textContent = nasabahData.length;
+            
+            // Load detail table
+            loadDetailTable(transaksiData);
+        }
+        
+        // Load detail table
+        function loadDetailTable(transaksiData) {
+            const tableBody = document.getElementById('detail-laporan');
+            tableBody.innerHTML = '';
+            
+            // Sort by date (newest first)
+            const sortedData = [...transaksiData].sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+            
+            // Show only first 10 records
+            const displayData = sortedData.slice(0, 10);
+            
+            displayData.forEach(transaksi => {
+                // Format date
+                const tanggal = new Date(transaksi.tanggal);
+                const formattedDate = tanggal.toLocaleDateString('id-ID', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric'
+                });
+                
+                // Calculate total berat
+                const totalBerat = transaksi.items.reduce((sum, item) => sum + item.berat, 0);
+                
+                // Get jenis sampah list
+                const jenisSampahList = transaksi.items.map(item => item.jenisBarangNama).join(', ');
+                
+                // Get average price
+                const avgPrice = transaksi.items.length > 0 ? 
+                    Math.round(transaksi.total / totalBerat) : 0;
+                
+                const row = document.createElement('tr');
+                row.className = 'border-b hover:bg-gray-50';
+                row.innerHTML = `
+                    <td class="py-4 px-6">${formattedDate}</td>
+                    <td class="py-4 px-6 font-medium">${transaksi.nomor}</td>
+                    <td class="py-4 px-6">${transaksi.nasabahNama}</td>
+                    <td class="py-4 px-6">${jenisSampahList}</td>
+                    <td class="py-4 px-6">${totalBerat.toFixed(1)} kg</td>
+                    <td class="py-4 px-6">Rp ${avgPrice.toLocaleString('id-ID')}</td>
+                    <td class="py-4 px-6 font-medium">Rp ${transaksi.total.toLocaleString('id-ID')}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+            
+            // Update pagination info
+            document.getElementById('start-row').textContent = '1';
+            document.getElementById('end-row').textContent = Math.min(10, sortedData.length);
+            document.getElementById('total-rows').textContent = sortedData.length;
+        }
+        
+        // Generate report based on filters
+        function generateReport() {
+            const jenisLaporan = document.getElementById('jenis-laporan').value;
+            const bulan = document.getElementById('filter-bulan').value;
+            const tahun = document.getElementById('filter-tahun').value;
+            
+            let message = `Generating laporan ${jenisLaporan}`;
+            
+            if (jenisLaporan === 'bulanan') {
+                const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 
+                                   'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+                const monthName = monthNames[parseInt(bulan) - 1];
+                message += ` untuk ${monthName} ${tahun}`;
+            } else if (jenisLaporan === 'tahunan') {
+                message += ` untuk tahun ${tahun}`;
+            } else if (jenisLaporan === 'custom') {
+                const dateFrom = document.getElementById('date-from').value;
+                const dateTo = document.getElementById('date-to').value;
+                message += ` dari ${dateFrom} sampai ${dateTo}`;
+            }
+            
+            // Simulate report generation
+            showNotification(message, 'info');
+            
+            // In a real application, this would filter the data and update charts
+            // For demo, we'll just reload the current data
+            setTimeout(() => {
+                loadReportData();
+                showNotification('Laporan berhasil di-generate!', 'success');
+            }, 1000);
+        }
+        
+        // Export to Excel
+        function exportToExcel() {
+            // Simulate export process
+            showNotification('Mengekspor data ke Excel...', 'info');
+            
+            setTimeout(() => {
+                // Create a simple CSV export (in real app, use a library like SheetJS)
+                const transaksiData = JSON.parse(localStorage.getItem('bankSampah_transaksi') || '[]');
+                
+                if (transaksiData.length === 0) {
+                    showNotification('Tidak ada data untuk diekspor', 'warning');
+                    return;
+                }
+                
+                // Create CSV content
+                const headers = ['Tanggal', 'No. Transaksi', 'Nasabah', 'Jenis Sampah', 'Berat (kg)', 'Total (Rp)'];
+                const rows = transaksiData.map(transaksi => {
+                    const tanggal = new Date(transaksi.tanggal).toLocaleDateString('id-ID');
+                    const totalBerat = transaksi.items.reduce((sum, item) => sum + item.berat, 0);
+                    const jenisSampahList = transaksi.items.map(item => item.jenisBarangNama).join('; ');
+                    
+                    return [
+                        tanggal,
+                        transaksi.nomor,
+                        transaksi.nasabahNama,
+                        `"${jenisSampahList}"`,
+                        totalBerat.toFixed(2),
+                        transaksi.total
+                    ];
+                });
+                
+                const csvContent = [
+                    headers.join(','),
+                    ...rows.map(row => row.join(','))
+                ].join('\n');
+                
+                // Create and download file
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                const url = URL.createObjectURL(blob);
+                
+                link.setAttribute('href', url);
+                link.setAttribute('download', `laporan-bank-sampah-${new Date().toISOString().slice(0,10)}.csv`);
+                link.style.visibility = 'hidden';
+                
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                showNotification('Data berhasil diekspor ke Excel!', 'success');
+            }, 1500);
+        }
+        
+        // Export to PDF
+        function exportToPDF() {
+            showNotification('Mengekspor data ke PDF...', 'info');
+            
+            setTimeout(() => {
+                // In a real app, use a library like jsPDF or html2pdf
+                // For demo, we'll simulate the export
+                showNotification('Fitur ekspor PDF akan tersedia dalam versi premium', 'info');
+            }, 1500);
+        }
+        
+        // Print report
+        function printReport() {
+            // Show print dialog
+            window.print();
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            let bgColor = 'bg-blue-500';
+            
+            if (type === 'success') bgColor = 'bg-green-500';
+            if (type === 'warning') bgColor = 'bg-yellow-500';
+            if (type === 'error') bgColor = 'bg-red-500';
+            
+            notification.className = `${bgColor} text-white px-6 py-4 rounded-lg shadow-lg max-w-sm fixed top-4 right-4 z-50`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} mr-3"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Show logout confirmation
+        function showLogoutConfirmation() {
+            const modalHTML = `
+                <div id="logout-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+                    <div class="bg-white rounded-xl shadow-lg max-w-sm w-full mx-4">
+                        <div class="p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="p-2 bg-blue-100 rounded-lg mr-3">
+                                    <i class="fas fa-sign-out-alt text-blue-600 text-xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">Konfirmasi Logout</h3>
+                            </div>
+                            <p class="text-gray-700 mb-6">Apakah Anda yakin ingin logout dari sistem?</p>
+                            <div class="flex justify-end space-x-2">
+                                <button id="cancel-logout" class="px-4 py-2 border border-gray-300 rounded-lg">Batal</button>
+                                <button id="confirm-logout" class="px-4 py-2 bg-primary text-white rounded-lg">Ya, Logout</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Add modal to body
+            const modalDiv = document.createElement('div');
+            modalDiv.innerHTML = modalHTML;
+            document.body.appendChild(modalDiv);
+            
+            // Event listeners
+            document.getElementById('cancel-logout').addEventListener('click', function() {
+                document.body.removeChild(modalDiv);
+            });
+            
+            document.getElementById('confirm-logout').addEventListener('click', function() {
+                // Clear session and redirect to login
+                localStorage.removeItem('bankSampahSession');
+                window.location.href = 'login.html';
+            });
+            
+            // Close modal when clicking outside
+            modalDiv.addEventListener('click', function(e) {
+                if (e.target.id === 'logout-modal') {
+                    document.body.removeChild(modalDiv);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

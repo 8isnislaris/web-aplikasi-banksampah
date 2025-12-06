@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jenis Barang - Bank Sampah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10b981',
+                        secondary: '#3b82f6',
+                        accent: '#f59e0b'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar Navigation -->
+    <div class="flex h-screen">
+        <aside class="w-64 bg-gray-800 text-white md:block hidden">
+            <div class="p-6">
+                <h1 class="text-2xl font-bold"><i class="fas fa-recycle mr-2"></i>Bank Sampah</h1>
+                <p class="text-gray-400 text-sm mt-2">Dashboard Admin</p>
+            </div>
+            <nav class="mt-6">
+                <a href="index.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
+                </a>
+                <a href="nasabah.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-users mr-3"></i> Data Nasabah
+                </a>
+                <a href="jenis-barang.html" class="block py-3 px-6 bg-primary hover:bg-emerald-600">
+                    <i class="fas fa-boxes mr-3"></i> Jenis Barang
+                </a>
+                <a href="transaksi.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-exchange-alt mr-3"></i> Transaksi
+                </a>
+                <a href="laporan.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-chart-bar mr-3"></i> Laporan
+                </a>
+                <a href="profile.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-user-circle mr-3"></i> Profil Admin
+                </a>
+            </nav>
+            <div class="absolute bottom-0 w-64 p-6 border-t border-gray-700">
+                <div class="flex items-center">
+                    <img class="h-10 w-10 rounded-full" src="https://ui-avatars.com/api/?name=Admin&background=10b981&color=fff" alt="Admin">
+                    <div class="ml-3">
+                        <p class="font-medium">Admin Bank Sampah</p>
+                        <p class="text-sm text-gray-400">admin@banksampah.id</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Mobile Header -->
+        <div class="md:hidden fixed top-0 left-0 right-0 bg-gray-800 text-white p-4 z-10">
+            <div class="flex justify-between items-center">
+                <h1 class="text-xl font-bold"><i class="fas fa-recycle mr-2"></i>Bank Sampah</h1>
+                <button id="mobile-menu-btn" class="text-white">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Sidebar -->
+        <div id="mobile-sidebar" class="md:hidden fixed inset-0 z-20 hidden">
+            <div class="absolute inset-0 bg-black bg-opacity-50" id="sidebar-overlay"></div>
+            <div class="absolute left-0 top-0 bottom-0 w-64 bg-gray-800 text-white">
+                <div class="p-6">
+                    <h1 class="text-2xl font-bold"><i class="fas fa-recycle mr-2"></i>Bank Sampah</h1>
+                    <p class="text-gray-400 text-sm mt-2">Dashboard Admin</p>
+                </div>
+                <nav class="mt-6">
+                    <a href="index.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
+                    </a>
+                    <a href="nasabah.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-users mr-3"></i> Data Nasabah
+                    </a>
+                    <a href="jenis-barang.html" class="block py-3 px-6 bg-primary hover:bg-emerald-600">
+                        <i class="fas fa-boxes mr-3"></i> Jenis Barang
+                    </a>
+                    <a href="transaksi.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-exchange-alt mr-3"></i> Transaksi
+                    </a>
+                    <a href="laporan.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-chart-bar mr-3"></i> Laporan
+                    </a>
+                    <a href="profile.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-user-circle mr-3"></i> Profil Admin
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto p-4 md:p-8 mt-16 md:mt-0">
+            <!-- Header Section -->
+            <div class="mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Jenis Barang</h2>
+                <p class="text-gray-600">Kelola jenis sampah dan harga beli/jual</p>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-white rounded-xl shadow p-4">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-blue-100 rounded-lg">
+                            <i class="fas fa-box text-blue-600"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-gray-500 text-sm">Total Jenis</p>
+                            <h3 class="text-xl font-bold" id="total-jenis">0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow p-4">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-green-100 rounded-lg">
+                            <i class="fas fa-shopping-cart text-green-600"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-gray-500 text-sm">Harga Beli Rata-rata</p>
+                            <h3 class="text-xl font-bold" id="avg-harga-beli">Rp 0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow p-4">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-purple-100 rounded-lg">
+                            <i class="fas fa-cash-register text-purple-600"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-gray-500 text-sm">Harga Jual Rata-rata</p>
+                            <h3 class="text-xl font-bold" id="avg-harga-jual">Rp 0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow p-4">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-yellow-100 rounded-lg">
+                            <i class="fas fa-chart-line text-yellow-600"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-gray-500 text-sm">Margin Rata-rata</p>
+                            <h3 class="text-xl font-bold" id="avg-margin">0%</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Action Buttons & Search -->
+            <div class="mb-6 flex flex-col md:flex-row justify-between">
+                <div class="mb-4 md:mb-0">
+                    <button id="btn-tambah-barang" class="bg-primary hover:bg-emerald-600 text-white px-4 py-2 rounded-lg">
+                        <i class="fas fa-plus mr-2"></i>Tambah Jenis Barang
+                    </button>
+                    <button id="btn-print" class="ml-2 border border-gray-300 hover:bg-gray-50 text-gray-700 px-4 py-2 rounded-lg">
+                        <i class="fas fa-print mr-2"></i>Cetak
+                    </button>
+                </div>
+                <div class="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-2">
+                    <div class="relative">
+                        <input type="text" id="search-barang" placeholder="Cari jenis barang..." class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg w-full md:w-auto">
+                        <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                    </div>
+                    <select id="filter-satuan" class="px-4 py-2 border border-gray-300 rounded-lg">
+                        <option value="">Semua Satuan</option>
+                        <option value="kg">Kilogram (kg)</option>
+                        <option value="liter">Liter</option>
+                        <option value="buah">Buah</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Modal Tambah/Edit Jenis Barang -->
+            <div id="modal-barang" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden items-center justify-center p-4">
+                <div class="bg-white rounded-xl shadow-lg max-w-lg w-full mx-4 max-h-[90vh] overflow-y-auto">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold" id="modal-title">Tambah Jenis Barang Baru</h3>
+                            <button id="btn-close-modal" class="text-gray-500 hover:text-gray-700">
+                                <i class="fas fa-times text-xl"></i>
+                            </button>
+                        </div>
+                        <form id="form-barang">
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2">Nama Jenis Barang <span class="text-red-500">*</span></label>
+                                <input type="text" id="nama-barang" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Contoh: Plastik PET, Kertas Koran" required>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Harga Beli (Rp) <span class="text-red-500">*</span></label>
+                                    <input type="number" id="harga-beli" min="0" step="100" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Harga Jual (Rp) <span class="text-red-500">*</span></label>
+                                    <input type="number" id="harga-jual" min="0" step="100" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2">Satuan <span class="text-red-500">*</span></label>
+                                <select id="satuan" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                    <option value="">Pilih Satuan</option>
+                                    <option value="kg">Kilogram (kg)</option>
+                                    <option value="liter">Liter</option>
+                                    <option value="buah">Buah</option>
+                                    <option value="unit">Unit</option>
+                                    <option value="meter">Meter</option>
+                                </select>
+                            </div>
+                            <div class="mb-6">
+                                <label class="block text-gray-700 mb-2">Deskripsi</label>
+                                <textarea id="deskripsi" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" rows="3" placeholder="Contoh: Botol plastik bening seperti botol air mineral..."></textarea>
+                            </div>
+                            <div class="flex justify-end">
+                                <button type="button" id="btn-batal" class="px-4 py-2 text-gray-600 hover:text-gray-800 mr-2">Batal</button>
+                                <button type="submit" class="bg-primary hover:bg-emerald-600 text-white px-4 py-2 rounded-lg">Simpan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Table Jenis Barang -->
+            <div class="bg-white rounded-xl shadow overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">No</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">Nama Jenis Barang</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">Harga Beli</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">Harga Jual</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">Margin</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">Satuan</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-barang">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-4 border-t border-gray-200 text-center text-gray-500" id="empty-message" style="display: none;">
+                    <i class="fas fa-box-open text-4xl mb-2"></i>
+                    <p>Belum ada data jenis barang. Tambah data baru dengan klik tombol "Tambah Jenis Barang".</p>
+                </div>
+            </div>
+            
+            <!-- Info Margin -->
+            <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-4">
+                <h4 class="font-bold text-blue-800 mb-2"><i class="fas fa-info-circle mr-2"></i>Informasi Margin</h4>
+                <p class="text-blue-700 text-sm">
+                    <strong>Margin</strong> adalah selisih antara harga jual dan harga beli, menunjukkan keuntungan per satuan barang.
+                    <br>
+                    <span class="font-medium">Rumus: ((Harga Jual - Harga Beli) / Harga Beli) × 100%</span>
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Load JavaScript -->
+    <script src="js/app.js"></script>
+    <script src="js/jenis-barang.js"></script>
+    <script>
+        // Initialize jenis barang page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load data jenis barang
+            loadJenisBarangData();
+            updateStats();
+            
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileSidebar = document.getElementById('mobile-sidebar');
+            const sidebarOverlay = document.getElementById('sidebar-overlay');
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileSidebar.classList.remove('hidden');
+                });
+            }
+            
+            if (sidebarOverlay) {
+                sidebarOverlay.addEventListener('click', function() {
+                    mobileSidebar.classList.add('hidden');
+                });
+            }
+            
+            // Modal handlers
+            const modal = document.getElementById('modal-barang');
+            const btnTambah = document.getElementById('btn-tambah-barang');
+            const btnBatal = document.getElementById('btn-batal');
+            const btnCloseModal = document.getElementById('btn-close-modal');
+            const form = document.getElementById('form-barang');
+            
+            btnTambah.addEventListener('click', function() {
+                document.getElementById('modal-title').textContent = 'Tambah Jenis Barang Baru';
+                document.getElementById('form-barang').reset();
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            });
+            
+            btnBatal.addEventListener('click', function() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            });
+            
+            btnCloseModal.addEventListener('click', function() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            });
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validasi harga jual harus lebih tinggi dari harga beli
+                const hargaBeli = parseInt(document.getElementById('harga-beli').value);
+                const hargaJual = parseInt(document.getElementById('harga-jual').value);
+                
+                if (hargaJual <= hargaBeli) {
+                    alert('Harga jual harus lebih tinggi dari harga beli!');
+                    return;
+                }
+                
+                // Simpan data
+                saveJenisBarang();
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                loadJenisBarangData();
+                updateStats();
+                showNotification('Data jenis barang berhasil disimpan!', 'success');
+            });
+            
+            // Close modal when clicking outside
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+            });
+            
+            // Search functionality
+            document.getElementById('search-barang').addEventListener('input', function() {
+                filterJenisBarang();
+            });
+            
+            // Filter by satuan
+            document.getElementById('filter-satuan').addEventListener('change', function() {
+                filterJenisBarang();
+            });
+            
+            // Print button
+            document.getElementById('btn-print').addEventListener('click', function() {
+                window.print();
+            });
+        });
+        
+        // Data contoh jenis barang
+        let jenisBarangData = [];
+        let currentEditId = null;
+        
+        // Load data dari localStorage atau gunakan data contoh
+        function loadJenisBarangData() {
+            const savedData = localStorage.getItem('bankSampah_jenisBarang');
+            if (savedData) {
+                jenisBarangData = JSON.parse(savedData);
+            } else {
+                // Data contoh jika tidak ada data di localStorage
+                jenisBarangData = [
+                    { id: 1, nama: 'Plastik PET', hargaBeli: 5000, hargaJual: 6500, satuan: 'kg', deskripsi: 'Botol plastik bening seperti botol air mineral' },
+                    { id: 2, nama: 'Plastik HDPE', hargaBeli: 6000, hargaJual: 7500, satuan: 'kg', deskripsi: 'Plastik putih susu seperti botol sampo dan deterjen' },
+                    { id: 3, nama: 'Kertas Koran', hargaBeli: 3000, hargaJual: 4000, satuan: 'kg', deskripsi: 'Kertas bekas koran dan majalah' },
+                    { id: 4, nama: 'Kardus', hargaBeli: 2500, hargaJual: 3500, satuan: 'kg', deskripsi: 'Kardus bekas kemasan' },
+                    { id: 5, nama: 'Kaleng Aluminium', hargaBeli: 8000, hargaJual: 10000, satuan: 'kg', deskripsi: 'Kaleng minuman ringan' },
+                    { id: 6, nama: 'Botol Kaca', hargaBeli: 4000, hargaJual: 5000, satuan: 'kg', deskripsi: 'Botol kaca berbagai ukuran' },
+                    { id: 7, nama: 'Besi', hargaBeli: 3500, hargaJual: 4500, satuan: 'kg', deskripsi: 'Besi bekas berbagai jenis' },
+                    { id: 8, nama: 'Tembaga', hargaBeli: 45000, hargaJual: 55000, satuan: 'kg', deskripsi: 'Tembaga bekas dari kabel dan komponen elektronik' }
+                ];
+                localStorage.setItem('bankSampah_jenisBarang', JSON.stringify(jenisBarangData));
+            }
+            
+            renderJenisBarangTable(jenisBarangData);
+        }
+        
+        // Render table dengan data
+        function renderJenisBarangTable(data) {
+            const tableBody = document.getElementById('table-barang');
+            const emptyMessage = document.getElementById('empty-message');
+            
+            if (data.length === 0) {
+                tableBody.innerHTML = '';
+                emptyMessage.style.display = 'block';
+                return;
+            } else {
+                emptyMessage.style.display = 'none';
+            }
+            
+            tableBody.innerHTML = '';
+            
+            data.forEach((barang, index) => {
+                const margin = ((barang.hargaJual - barang.hargaBeli) / barang.hargaBeli * 100).toFixed(1);
+                const marginClass = margin >= 30 ? 'text-green-600' : margin >= 15 ? 'text-yellow-600' : 'text-red-600';
+                
+                const row = document.createElement('tr');
+                row.className = 'border-b hover:bg-gray-50';
+                row.innerHTML = `
+                    <td class="py-4 px-6">${index + 1}</td>
+                    <td class="py-4 px-6 font-medium">${barang.nama}</td>
+                    <td class="py-4 px-6">Rp ${barang.hargaBeli.toLocaleString('id-ID')}</td>
+                    <td class="py-4 px-6">Rp ${barang.hargaJual.toLocaleString('id-ID')}</td>
+                    <td class="py-4 px-6 font-medium ${marginClass}">${margin}%</td>
+                    <td class="py-4 px-6">
+                        <span class="px-2 py-1 bg-gray-100 text-gray-800 rounded-full text-xs">${barang.satuan}</span>
+                    </td>
+                    <td class="py-4 px-6">
+                        <button class="text-secondary hover:text-blue-700 mr-3" onclick="editJenisBarang(${barang.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="text-red-500 hover:text-red-700" onclick="hapusJenisBarang(${barang.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        <button class="text-gray-600 hover:text-gray-800 ml-2" onclick="lihatDetail(${barang.id})" title="Lihat detail">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Filter data berdasarkan pencarian
+        function filterJenisBarang() {
+            const searchTerm = document.getElementById('search-barang').value.toLowerCase();
+            const satuanFilter = document.getElementById('filter-satuan').value;
+            
+            let filteredData = jenisBarangData;
+            
+            if (searchTerm) {
+                filteredData = filteredData.filter(barang => 
+                    barang.nama.toLowerCase().includes(searchTerm) || 
+                    barang.deskripsi.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            if (satuanFilter) {
+                filteredData = filteredData.filter(barang => barang.satuan === satuanFilter);
+            }
+            
+            renderJenisBarangTable(filteredData);
+        }
+        
+        // Simpan data jenis barang (tambah atau edit)
+        function saveJenisBarang() {
+            const nama = document.getElementById('nama-barang').value;
+            const hargaBeli = parseInt(document.getElementById('harga-beli').value);
+            const hargaJual = parseInt(document.getElementById('harga-jual').value);
+            const satuan = document.getElementById('satuan').value;
+            const deskripsi = document.getElementById('deskripsi').value;
+            
+            if (currentEditId) {
+                // Edit data yang ada
+                const index = jenisBarangData.findIndex(item => item.id === currentEditId);
+                if (index !== -1) {
+                    jenisBarangData[index] = {
+                        id: currentEditId,
+                        nama,
+                        hargaBeli,
+                        hargaJual,
+                        satuan,
+                        deskripsi
+                    };
+                }
+                currentEditId = null;
+            } else {
+                // Tambah data baru
+                const newId = jenisBarangData.length > 0 ? Math.max(...jenisBarangData.map(item => item.id)) + 1 : 1;
+                jenisBarangData.push({
+                    id: newId,
+                    nama,
+                    hargaBeli,
+                    hargaJual,
+                    satuan,
+                    deskripsi
+                });
+            }
+            
+            // Simpan ke localStorage
+            localStorage.setItem('bankSampah_jenisBarang', JSON.stringify(jenisBarangData));
+        }
+        
+        // Edit jenis barang
+        function editJenisBarang(id) {
+            const barang = jenisBarangData.find(item => item.id === id);
+            if (!barang) return;
+            
+            currentEditId = id;
+            document.getElementById('modal-title').textContent = 'Edit Jenis Barang';
+            document.getElementById('nama-barang').value = barang.nama;
+            document.getElementById('harga-beli').value = barang.hargaBeli;
+            document.getElementById('harga-jual').value = barang.hargaJual;
+            document.getElementById('satuan').value = barang.satuan;
+            document.getElementById('deskripsi').value = barang.deskripsi || '';
+            
+            const modal = document.getElementById('modal-barang');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        // Hapus jenis barang
+        function hapusJenisBarang(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus jenis barang ini?')) {
+                jenisBarangData = jenisBarangData.filter(item => item.id !== id);
+                localStorage.setItem('bankSampah_jenisBarang', JSON.stringify(jenisBarangData));
+                loadJenisBarangData();
+                updateStats();
+                showNotification('Jenis barang berhasil dihapus!', 'success');
+            }
+        }
+        
+        // Lihat detail barang
+        function lihatDetail(id) {
+            const barang = jenisBarangData.find(item => item.id === id);
+            if (!barang) return;
+            
+            const margin = ((barang.hargaJual - barang.hargaBeli) / barang.hargaBeli * 100).toFixed(1);
+            
+            const detailHTML = `
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-4">Detail Jenis Barang</h3>
+                    <div class="space-y-3">
+                        <div class="flex">
+                            <span class="w-1/3 font-medium">Nama:</span>
+                            <span>${barang.nama}</span>
+                        </div>
+                        <div class="flex">
+                            <span class="w-1/3 font-medium">Harga Beli:</span>
+                            <span>Rp ${barang.hargaBeli.toLocaleString('id-ID')} / ${barang.satuan}</span>
+                        </div>
+                        <div class="flex">
+                            <span class="w-1/3 font-medium">Harga Jual:</span>
+                            <span>Rp ${barang.hargaJual.toLocaleString('id-ID')} / ${barang.satuan}</span>
+                        </div>
+                        <div class="flex">
+                            <span class="w-1/3 font-medium">Margin:</span>
+                            <span class="font-medium ${margin >= 30 ? 'text-green-600' : margin >= 15 ? 'text-yellow-600' : 'text-red-600'}">${margin}%</span>
+                        </div>
+                        <div class="flex">
+                            <span class="w-1/3 font-medium">Satuan:</span>
+                            <span>${barang.satuan}</span>
+                        </div>
+                        <div class="flex">
+                            <span class="w-1/3 font-medium">Deskripsi:</span>
+                            <span>${barang.deskripsi || '-'}</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="closeDetailModal()" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg">Tutup</button>
+                    </div>
+                </div>
+            `;
+            
+            // Buat modal detail
+            let detailModal = document.getElementById('detail-modal');
+            if (!detailModal) {
+                detailModal = document.createElement('div');
+                detailModal.id = 'detail-modal';
+                detailModal.className = 'fixed inset-0 bg-black bg-opacity-50 z-40 hidden items-center justify-center p-4';
+                detailModal.innerHTML = `
+                    <div class="bg-white rounded-xl shadow-lg max-w-md w-full mx-4">
+                        ${detailHTML}
+                    </div>
+                `;
+                document.body.appendChild(detailModal);
+            } else {
+                detailModal.innerHTML = `
+                    <div class="fixed inset-0 bg-black bg-opacity-50 z-40 flex items-center justify-center p-4">
+                        <div class="bg-white rounded-xl shadow-lg max-w-md w-full mx-4">
+                            ${detailHTML}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            detailModal.classList.remove('hidden');
+            detailModal.classList.add('flex');
+        }
+        
+        // Tutup modal detail
+        function closeDetailModal() {
+            const detailModal = document.getElementById('detail-modal');
+            if (detailModal) {
+                detailModal.classList.add('hidden');
+                detailModal.classList.remove('flex');
+            }
+        }
+        
+        // Update statistik
+        function updateStats() {
+            if (jenisBarangData.length === 0) {
+                document.getElementById('total-jenis').textContent = '0';
+                document.getElementById('avg-harga-beli').textContent = 'Rp 0';
+                document.getElementById('avg-harga-jual').textContent = 'Rp 0';
+                document.getElementById('avg-margin').textContent = '0%';
+                return;
+            }
+            
+            document.getElementById('total-jenis').textContent = jenisBarangData.length;
+            
+            const totalHargaBeli = jenisBarangData.reduce((sum, item) => sum + item.hargaBeli, 0);
+            const totalHargaJual = jenisBarangData.reduce((sum, item) => sum + item.hargaJual, 0);
+            const avgHargaBeli = Math.round(totalHargaBeli / jenisBarangData.length);
+            const avgHargaJual = Math.round(totalHargaJual / jenisBarangData.length);
+            
+            document.getElementById('avg-harga-beli').textContent = 'Rp ' + avgHargaBeli.toLocaleString('id-ID');
+            document.getElementById('avg-harga-jual').textContent = 'Rp ' + avgHargaJual.toLocaleString('id-ID');
+            
+            const avgMargin = ((avgHargaJual - avgHargaBeli) / avgHargaBeli * 100).toFixed(1);
+            document.getElementById('avg-margin').textContent = avgMargin + '%';
+        }
+    </script>
+</body>
+</html>

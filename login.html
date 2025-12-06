@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Bank Sampah Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #10b981 0%, #059669 50%, #065f46 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: cardAppear 0.6s ease-out;
+        }
+        
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .login-header {
+            background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7280;
+            transition: color 0.3s;
+        }
+        
+        .input-group input:focus + i {
+            color: #10b981;
+        }
+        
+        .btn-login {
+            background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+            transition: all 0.3s;
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="floating-element" style="width: 300px; height: 300px; top: 10%; left: 5%; animation-delay: 0s;"></div>
+    <div class="floating-element" style="width: 200px; height: 200px; bottom: 10%; right: 10%; animation-delay: 2s;"></div>
+    <div class="floating-element" style="width: 150px; height: 150px; top: 50%; left: 80%; animation-delay: 4s;"></div>
+    
+    <!-- Login Card -->
+    <div class="login-card w-full max-w-md mx-4">
+        <!-- Header -->
+        <div class="login-header p-8 text-white text-center">
+            <div class="flex justify-center mb-4">
+                <div class="bg-white p-3 rounded-full">
+                    <i class="fas fa-recycle text-4xl text-primary" style="color: #10b981;"></i>
+                </div>
+            </div>
+            <h1 class="text-3xl font-bold mb-2">Bank Sampah Digital</h1>
+            <p class="opacity-90">Dashboard Admin System</p>
+        </div>
+        
+        <!-- Login Form -->
+        <div class="p-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Masuk ke Dashboard</h2>
+            
+            <form id="loginForm">
+                <!-- Username Input -->
+                <div class="mb-6">
+                    <label class="block text-gray-700 mb-2 font-medium">Username</label>
+                    <div class="input-group">
+                        <input type="text" id="username" class="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Masukkan username" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-1">Default: admin</p>
+                </div>
+                
+                <!-- Password Input -->
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="block text-gray-700 font-medium">Password</label>
+                        <button type="button" id="togglePassword" class="text-sm text-primary hover:text-primary-dark">
+                            <i class="fas fa-eye"></i> Tampilkan
+                        </button>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="password" class="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Masukkan password" required>
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-1">Default: admin123</p>
+                </div>
+                
+                <!-- Remember Me & Forgot Password -->
+                <div class="flex justify-between items-center mb-6">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="rememberMe" class="h-4 w-4 text-primary rounded focus:ring-primary">
+                        <label for="rememberMe" class="ml-2 text-gray-700">Ingat saya</label>
+                    </div>
+                    <a href="#" id="forgotPassword" class="text-sm text-primary hover:text-primary-dark">Lupa password?</a>
+                </div>
+                
+                <!-- Login Button -->
+                <button type="submit" class="btn-login w-full text-white py-3 rounded-lg font-bold text-lg mb-6">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Masuk
+                </button>
+                
+                <!-- Error Message -->
+                <div id="errorMessage" class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6 hidden">
+                    <div class="flex">
+                        <i class="fas fa-exclamation-circle mr-3 mt-0.5"></i>
+                        <span id="errorText">Username atau password salah</span>
+                    </div>
+                </div>
+                
+                <!-- Success Message -->
+                <div id="successMessage" class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg mb-6 hidden">
+                    <div class="flex">
+                        <i class="fas fa-check-circle mr-3 mt-0.5"></i>
+                        <span id="successText">Login berhasil! Mengarahkan ke dashboard...</span>
+                    </div>
+                </div>
+                
+                <!-- Demo Credentials -->
+                <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                    <h3 class="font-bold text-gray-800 mb-2">Kredensial Demo:</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                        <div>
+                            <p class="text-sm text-gray-600">Admin Utama:</p>
+                            <p class="font-mono text-sm">admin / admin123</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Operator:</p>
+                            <p class="font-mono text-sm">operator / operator123</p>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            
+            <!-- Footer -->
+            <div class="mt-8 pt-6 border-t border-gray-200 text-center">
+                <p class="text-gray-600 text-sm">
+                    &copy; <span id="currentYear"></span> Bank Sampah Digital
+                    <br>
+                    <span class="text-xs">v1.0.0</span>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-lg max-w-md w-full mx-4">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold">Reset Password</h3>
+                    <button id="closeForgotModal" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <p class="text-gray-600 mb-6">
+                    Hubungi administrator sistem untuk mereset password Anda. Sistem ini menggunakan autentikasi lokal tanpa backend.
+                </p>
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+                    <div class="flex">
+                        <i class="fas fa-exclamation-triangle text-yellow-500 mr-3 mt-0.5"></i>
+                        <div>
+                            <p class="font-bold text-yellow-800">Informasi Penting</p>
+                            <p class="text-yellow-700 text-sm">Untuk keamanan, simpan kredensial login Anda dengan aman.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-end">
+                    <button id="cancelForgot" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 mr-2">Tutup</button>
+                    <button id="contactAdmin" class="px-4 py-2 bg-primary text-white rounded-lg">Hubungi Admin</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set current year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Toggle password visibility
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            // Toggle icon
+            if (type === 'text') {
+                this.innerHTML = '<i class="fas fa-eye-slash"></i> Sembunyikan';
+            } else {
+                this.innerHTML = '<i class="fas fa-eye"></i> Tampilkan';
+            }
+        });
+        
+        // Forgot password modal
+        const forgotPasswordBtn = document.getElementById('forgotPassword');
+        const forgotPasswordModal = document.getElementById('forgotPasswordModal');
+        const closeForgotModal = document.getElementById('closeForgotModal');
+        const cancelForgot = document.getElementById('cancelForgot');
+        const contactAdmin = document.getElementById('contactAdmin');
+        
+        forgotPasswordBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            forgotPasswordModal.classList.remove('hidden');
+            forgotPasswordModal.classList.add('flex');
+        });
+        
+        closeForgotModal.addEventListener('click', function() {
+            forgotPasswordModal.classList.add('hidden');
+            forgotPasswordModal.classList.remove('flex');
+        });
+        
+        cancelForgot.addEventListener('click', function() {
+            forgotPasswordModal.classList.add('hidden');
+            forgotPasswordModal.classList.remove('flex');
+        });
+        
+        contactAdmin.addEventListener('click', function() {
+            alert('Untuk reset password, hubungi: admin@banksampah.id\natau telepon: (021) 1234-5678');
+            forgotPasswordModal.classList.add('hidden');
+            forgotPasswordModal.classList.remove('flex');
+        });
+        
+        // Close modal when clicking outside
+        forgotPasswordModal.addEventListener('click', function(e) {
+            if (e.target === forgotPasswordModal) {
+                forgotPasswordModal.classList.add('hidden');
+                forgotPasswordModal.classList.remove('flex');
+            }
+        });
+        
+        // Login form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const rememberMe = document.getElementById('rememberMe').checked;
+            
+            // Hide previous messages
+            document.getElementById('errorMessage').classList.add('hidden');
+            document.getElementById('successMessage').classList.add('hidden');
+            
+            // Simple validation
+            if (!username || !password) {
+                showError('Harap isi username dan password');
+                return;
+            }
+            
+            // Check credentials (in a real app, this would be done on the server)
+            // For demo purposes, we have two users
+            const validUsers = [
+                { username: 'admin', password: 'admin123', role: 'admin', name: 'Administrator Utama' },
+                { username: 'operator', password: 'operator123', role: 'operator', name: 'Operator Bank Sampah' }
+            ];
+            
+            const user = validUsers.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                // Login successful
+                showSuccess(`Login berhasil! Selamat datang, ${user.name}`);
+                
+                // Store user session in localStorage
+                const sessionData = {
+                    isLoggedIn: true,
+                    username: user.username,
+                    role: user.role,
+                    name: user.name,
+                    loginTime: new Date().toISOString()
+                };
+                
+                localStorage.setItem('bankSampahSession', JSON.stringify(sessionData));
+                
+                // Store remember me preference
+                if (rememberMe) {
+                    localStorage.setItem('bankSampahRememberMe', 'true');
+                    localStorage.setItem('bankSampahUsername', username);
+                } else {
+                    localStorage.removeItem('bankSampahRememberMe');
+                    localStorage.removeItem('bankSampahUsername');
+                }
+                
+                // Redirect to dashboard after 1.5 seconds
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            } else {
+                // Login failed
+                showError('Username atau password salah. Silakan coba lagi.');
+                
+                // Shake animation for error
+                const loginCard = document.querySelector('.login-card');
+                loginCard.style.animation = 'none';
+                setTimeout(() => {
+                    loginCard.style.animation = 'cardAppear 0.6s ease-out, shake 0.5s ease-in-out';
+                    
+                    // Define shake animation
+                    const style = document.createElement('style');
+                    style.innerHTML = `
+                        @keyframes shake {
+                            0%, 100% { transform: translateX(0); }
+                            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                            20%, 40%, 60%, 80% { transform: translateX(5px); }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }, 10);
+                
+                setTimeout(() => {
+                    loginCard.style.animation = 'cardAppear 0.6s ease-out';
+                }, 500);
+            }
+        });
+        
+        // Helper functions
+        function showError(message) {
+            document.getElementById('errorText').textContent = message;
+            document.getElementById('errorMessage').classList.remove('hidden');
+        }
+        
+        function showSuccess(message) {
+            document.getElementById('successText').textContent = message;
+            document.getElementById('successMessage').classList.remove('hidden');
+        }
+        
+        // Auto-fill remember me username
+        document.addEventListener('DOMContentLoaded', function() {
+            const rememberMe = localStorage.getItem('bankSampahRememberMe');
+            const savedUsername = localStorage.getItem('bankSampahUsername');
+            
+            if (rememberMe === 'true' && savedUsername) {
+                document.getElementById('username').value = savedUsername;
+                document.getElementById('rememberMe').checked = true;
+            }
+            
+            // Check if already logged in
+            const session = localStorage.getItem('bankSampahSession');
+            if (session) {
+                try {
+                    const sessionData = JSON.parse(session);
+                    if (sessionData.isLoggedIn) {
+                        // If already logged in, redirect to dashboard
+                        window.location.href = 'index.html';
+                    }
+                } catch (e) {
+                    // Invalid session data, ignore
+                }
+            }
+        });
+    </script>
+</body>
+</html>

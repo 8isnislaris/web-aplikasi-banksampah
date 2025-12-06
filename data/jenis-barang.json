@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "nama": "Plastik PET",
+    "hargaBeli": 5000,
+    "hargaJual": 6500,
+    "satuan": "kg",
+    "deskripsi": "Botol plastik bening seperti botol air mineral"
+  },
+  {
+    "id": 2,
+    "nama": "Plastik HDPE",
+    "hargaBeli": 6000,
+    "hargaJual": 7500,
+    "satuan": "kg",
+    "deskripsi": "Plastik putih susu seperti botol sampo dan deterjen"
+  },
+  {
+    "id": 3,
+    "nama": "Kertas Koran",
+    "hargaBeli": 3000,
+    "hargaJual": 4000,
+    "satuan": "kg",
+    "deskripsi": "Kertas bekas koran dan majalah"
+  },
+  {
+    "id": 4,
+    "nama": "Kardus",
+    "hargaBeli": 2500,
+    "hargaJual": 3500,
+    "satuan": "kg",
+    "deskripsi": "Kardus bekas kemasan"
+  },
+  {
+    "id": 5,
+    "nama": "Kaleng Aluminium",
+    "hargaBeli": 8000,
+    "hargaJual": 10000,
+    "satuan": "kg",
+    "deskripsi": "Kaleng minuman ringan"
+  },
+  {
+    "id": 6,
+    "nama": "Botol Kaca",
+    "hargaBeli": 4000,
+    "hargaJual": 5000,
+    "satuan": "kg",
+    "deskripsi": "Botol kaca berbagai ukuran"
+  },
+  {
+    "id": 7,
+    "nama": "Besi",
+    "hargaBeli": 3500,
+    "hargaJual": 4500,
+    "satuan": "kg",
+    "deskripsi": "Besi bekas berbagai jenis"
+  },
+  {
+    "id": 8,
+    "nama": "Tembaga",
+    "hargaBeli": 45000,
+    "hargaJual": 55000,
+    "satuan": "kg",
+    "deskripsi": "Tembaga bekas dari kabel dan komponen elektronik"
+  }
+]

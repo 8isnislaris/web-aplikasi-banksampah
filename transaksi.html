@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi - Bank Sampah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10b981',
+                        secondary: '#3b82f6',
+                        accent: '#f59e0b'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar Navigation -->
+    <div class="flex h-screen">
+        <aside class="w-64 bg-gray-800 text-white md:block hidden">
+            <div class="p-6">
+                <h1 class="text-2xl font-bold"><i class="fas fa-recycle mr-2"></i>Bank Sampah</h1>
+                <p class="text-gray-400 text-sm mt-2">Dashboard Admin</p>
+            </div>
+            <nav class="mt-6">
+                <a href="index.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
+                </a>
+                <a href="nasabah.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-users mr-3"></i> Data Nasabah
+                </a>
+                <a href="jenis-barang.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-boxes mr-3"></i> Jenis Barang
+                </a>
+                <a href="transaksi.html" class="block py-3 px-6 bg-primary hover:bg-emerald-600">
+                    <i class="fas fa-exchange-alt mr-3"></i> Transaksi
+                </a>
+                <a href="laporan.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-chart-bar mr-3"></i> Laporan
+                </a>
+                <a href="profile.html" class="block py-3 px-6 hover:bg-gray-700">
+                    <i class="fas fa-user-circle mr-3"></i> Profil Admin
+                </a>
+            </nav>
+            <div class="absolute bottom-0 w-64 p-6 border-t border-gray-700">
+                <div class="flex items-center">
+                    <img class="h-10 w-10 rounded-full" src="https://ui-avatars.com/api/?name=Admin&background=10b981&color=fff" alt="Admin">
+                    <div class="ml-3">
+                        <p class="font-medium">Admin Bank Sampah</p>
+                        <p class="text-sm text-gray-400">admin@banksampah.id</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Mobile Header -->
+        <div class="md:hidden fixed top-0 left-0 right-0 bg-gray-800 text-white p-4 z-10">
+            <div class="flex justify-between items-center">
+                <h1 class="text-xl font-bold"><i class="fas fa-recycle mr-2"></i>Bank Sampah</h1>
+                <button id="mobile-menu-btn" class="text-white">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Sidebar -->
+        <div id="mobile-sidebar" class="md:hidden fixed inset-0 z-20 hidden">
+            <div class="absolute inset-0 bg-black bg-opacity-50" id="sidebar-overlay"></div>
+            <div class="absolute left-0 top-0 bottom-0 w-64 bg-gray-800 text-white">
+                <div class="p-6">
+                    <h1 class="text-2xl font-bold"><i class="fas fa-recycle mr-2"></i>Bank Sampah</h1>
+                    <p class="text-gray-400 text-sm mt-2">Dashboard Admin</p>
+                </div>
+                <nav class="mt-6">
+                    <a href="index.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
+                    </a>
+                    <a href="nasabah.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-users mr-3"></i> Data Nasabah
+                    </a>
+                    <a href="jenis-barang.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-boxes mr-3"></i> Jenis Barang
+                    </a>
+                    <a href="transaksi.html" class="block py-3 px-6 bg-primary hover:bg-emerald-600">
+                        <i class="fas fa-exchange-alt mr-3"></i> Transaksi
+                    </a>
+                    <a href="laporan.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-chart-bar mr-3"></i> Laporan
+                    </a>
+                    <a href="profile.html" class="block py-3 px-6 hover:bg-gray-700">
+                        <i class="fas fa-user-circle mr-3"></i> Profil Admin
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto p-4 md:p-8 mt-16 md:mt-0">
+            <!-- Header Section -->
+            <div class="mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Transaksi Bank Sampah</h2>
+                <p class="text-gray-600">Kelola transaksi penimbangan dan penjualan sampah</p>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-white rounded-xl shadow p-4">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-blue-100 rounded-lg">
+                            <i class="fas fa-weight text-blue-600"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-gray-500 text-sm">Transaksi Hari Ini</p>
+                            <h3 class="text-xl font-bold" id="transaksi-hari-ini">5</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow p-4">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-green-100 rounded-lg">
+                            <i class="fas fa-coins text-green-600"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-gray-500 text-sm">Total Nilai Hari Ini</p>
+                            <h3 class="text-xl font-bold" id="nilai-hari-ini">Rp 185.500</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow p-4">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-purple-100 rounded-lg">
+                            <i class="fas fa-box text-purple-600"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-gray-500 text-sm">Total Berat Hari Ini</p>
+                            <h3 class="text-xl font-bold" id="berat-hari-ini">42.5 kg</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow p-4">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-yellow-100 rounded-lg">
+                            <i class="fas fa-users text-yellow-600"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-gray-500 text-sm">Nasabah Aktif Hari Ini</p>
+                            <h3 class="text-xl font-bold" id="nasabah-aktif">4</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Action Buttons & Search -->
+            <div class="mb-6 flex flex-col md:flex-row justify-between">
+                <div class="mb-4 md:mb-0">
+                    <button id="btn-tambah-transaksi" class="bg-primary hover:bg-emerald-600 text-white px-4 py-2 rounded-lg">
+                        <i class="fas fa-plus mr-2"></i>Tambah Transaksi
+                    </button>
+                    <button id="btn-cetak-struk" class="ml-2 border border-gray-300 hover:bg-gray-50 text-gray-700 px-4 py-2 rounded-lg">
+                        <i class="fas fa-receipt mr-2"></i>Cetak Struk
+                    </button>
+                </div>
+                <div class="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-2">
+                    <div class="relative">
+                        <input type="text" id="search-transaksi" placeholder="Cari transaksi..." class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg w-full md:w-auto">
+                        <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                    </div>
+                    <input type="date" id="filter-tanggal" class="px-4 py-2 border border-gray-300 rounded-lg">
+                    <select id="filter-nasabah" class="px-4 py-2 border border-gray-300 rounded-lg">
+                        <option value="">Semua Nasabah</option>
+                        <!-- Options akan diisi oleh JavaScript -->
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Modal Tambah/Edit Transaksi -->
+            <div id="modal-transaksi" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden items-center justify-center p-4">
+                <div class="bg-white rounded-xl shadow-lg max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-bold" id="modal-title">Tambah Transaksi Baru</h3>
+                            <button id="btn-close-modal" class="text-gray-500 hover:text-gray-700">
+                                <i class="fas fa-times text-xl"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Form Transaksi -->
+                        <form id="form-transaksi">
+                            <!-- Info Transaksi -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Nomor Transaksi <span class="text-red-500">*</span></label>
+                                    <input type="text" id="nomor-transaksi" class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50" value="TRX-" readonly>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Tanggal Transaksi <span class="text-red-500">*</span></label>
+                                    <input type="date" id="tanggal-transaksi" class="w-full px-4 py-2 border border-gray-300 rounded-lg" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Pilih Nasabah -->
+                            <div class="mb-6">
+                                <label class="block text-gray-700 mb-2">Pilih Nasabah <span class="text-red-500">*</span></label>
+                                <div class="flex space-x-2">
+                                    <select id="nasabah" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg" required>
+                                        <option value="">Pilih Nasabah</option>
+                                        <!-- Options akan diisi oleh JavaScript -->
+                                    </select>
+                                    <button type="button" id="btn-refresh-nasabah" class="px-3 py-2 border border-gray-300 rounded-lg hover:bg-gray-50" title="Refresh daftar nasabah">
+                                        <i class="fas fa-sync-alt"></i>
+                                    </button>
+                                </div>
+                                <div id="info-nasabah" class="mt-2 p-3 bg-gray-50 rounded-lg hidden">
+                                    <p class="text-sm text-gray-600" id="detail-nasabah"></p>
+                                </div>
+                            </div>
+                            
+                            <!-- Daftar Barang Transaksi -->
+                            <div class="mb-6">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h4 class="font-bold text-gray-800">Daftar Barang</h4>
+                                    <button type="button" id="btn-tambah-barang" class="text-sm bg-secondary hover:bg-blue-600 text-white px-3 py-1 rounded-lg">
+                                        <i class="fas fa-plus mr-1"></i>Tambah Barang
+                                    </button>
+                                </div>
+                                
+                                <div class="overflow-x-auto">
+                                    <table class="min-w-full border border-gray-200">
+                                        <thead class="bg-gray-50">
+                                            <tr>
+                                                <th class="py-2 px-4 border text-left">Jenis Barang</th>
+                                                <th class="py-2 px-4 border text-left">Berat (kg)</th>
+                                                <th class="py-2 px-4 border text-left">Harga Beli/kg</th>
+                                                <th class="py-2 px-4 border text-left">Subtotal</th>
+                                                <th class="py-2 px-4 border text-left">Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="daftar-barang">
+                                            <!-- Baris barang akan ditambahkan di sini -->
+                                            <tr id="baris-kosong" class="border-b">
+                                                <td colspan="5" class="py-8 text-center text-gray-500">
+                                                    <i class="fas fa-box-open text-3xl mb-2 block"></i>
+                                                    <p>Belum ada barang. Klik "Tambah Barang" untuk menambah.</p>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                        <tfoot class="bg-gray-50">
+                                            <tr>
+                                                <td colspan="3" class="py-2 px-4 border text-right font-bold">Total:</td>
+                                                <td class="py-2 px-4 border font-bold text-lg" id="total-transaksi">Rp 0</td>
+                                                <td class="py-2 px-4 border"></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                            
+                            <!-- Catatan -->
+                            <div class="mb-6">
+                                <label class="block text-gray-700 mb-2">Catatan (Opsional)</label>
+                                <textarea id="catatan" class="w-full px-4 py-2 border border-gray-300 rounded-lg" rows="3" placeholder="Tambahkan catatan transaksi jika diperlukan..."></textarea>
+                            </div>
+                            
+                            <!-- Tombol Aksi -->
+                            <div class="flex justify-end space-x-2">
+                                <button type="button" id="btn-batal" class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">Batal</button>
+                                <button type="button" id="btn-simpan-draft" class="px-4 py-2 border border-secondary text-secondary rounded-lg hover:bg-blue-50">Simpan Draft</button>
+                                <button type="submit" class="px-4 py-2 bg-primary hover:bg-emerald-600 text-white rounded-lg">Simpan Transaksi</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Modal Detail Transaksi -->
+            <div id="modal-detail" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden items-center justify-center p-4">
+                <div class="bg-white rounded-xl shadow-lg max-w-3xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-bold">Detail Transaksi</h3>
+                            <button id="btn-close-detail" class="text-gray-500 hover:text-gray-700">
+                                <i class="fas fa-times text-xl"></i>
+                            </button>
+                        </div>
+                        
+                        <div id="detail-content">
+                            <!-- Detail transaksi akan diisi oleh JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tabs untuk Jenis Transaksi -->
+            <div class="mb-6 border-b border-gray-200">
+                <ul class="flex flex-wrap -mb-px">
+                    <li class="mr-2">
+                        <button id="tab-semua" class="tab-transaksi active inline-block py-2 px-4 text-primary border-b-2 border-primary font-medium">Semua Transaksi</button>
+                    </li>
+                    <li class="mr-2">
+                        <button id="tab-penimbangan" class="tab-transaksi inline-block py-2 px-4 text-gray-500 hover:text-gray-700 font-medium">Penimbangan</button>
+                    </li>
+                    <li class="mr-2">
+                        <button id="tab-penjualan" class="tab-transaksi inline-block py-2 px-4 text-gray-500 hover:text-gray-700 font-medium">Penjualan ke Pengepul</button>
+                    </li>
+                    <li>
+                        <button id="tab-draft" class="tab-transaksi inline-block py-2 px-4 text-gray-500 hover:text-gray-700 font-medium">Draft</button>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Table Transaksi -->
+            <div class="bg-white rounded-xl shadow overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">No</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">Nomor Transaksi</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">Tanggal</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">Nasabah</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">Jenis Barang</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">Berat</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">Total</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">Status</th>
+                                <th class="text-left py-4 px-6 font-medium text-gray-700">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-transaksi">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-4 border-t border-gray-200 text-center text-gray-500" id="empty-message" style="display: none;">
+                    <i class="fas fa-exchange-alt text-4xl mb-2"></i>
+                    <p>Belum ada data transaksi. Tambah transaksi baru dengan klik tombol "Tambah Transaksi".</p>
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="mt-6 flex flex-col md:flex-row justify-between items-center">
+                <div class="text-gray-600 mb-4 md:mb-0">
+                    Menampilkan <span id="start-row">1</span>-<span id="end-row">10</span> dari <span id="total-rows">0</span> transaksi
+                </div>
+                <div class="flex space-x-2">
+                    <button class="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-50">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="px-3 py-1 bg-primary text-white rounded-lg">1</button>
+                    <button class="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-50">2</button>
+                    <button class="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-50">3</button>
+                    <button class="px-3 py-1 border border-gray-300 rounded-lg hover:bg-gray-50">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Info Proses -->
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-gradient-to-r from-primary to-emerald-500 text-white rounded-xl shadow p-6">
+                    <h4 class="text-lg font-bold mb-2"><i class="fas fa-list-ol mr-2"></i>Alur Transaksi</h4>
+                    <ol class="list-decimal pl-5 text-sm space-y-1">
+                        <li>Pilih nasabah yang menyerahkan sampah</li>
+                        <li>Timbang dan catat jenis serta berat sampah</li>
+                        <li>Sistem menghitung nilai berdasarkan harga beli</li>
+                        <li>Simpan transaksi dan cetak struk untuk nasabah</li>
+                    </ol>
+                </div>
+                <div class="bg-gradient-to-r from-secondary to-blue-500 text-white rounded-xl shadow p-6">
+                    <h4 class="text-lg font-bold mb-2"><i class="fas fa-lightbulb mr-2"></i>Tips Transaksi</h4>
+                    <ul class="list-disc pl-5 text-sm space-y-1">
+                        <li>Pastikan timbangan sudah dikalibrasi dengan benar</li>
+                        <li>Pisahkan sampah berdasarkan jenis untuk akurasi</li>
+                        <li>Periksa harga beli terbaru sebelum transaksi</li>
+                        <li>Berikan struk transaksi kepada nasabah</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Load JavaScript -->
+    <script src="js/app.js"></script>
+    <script src="js/transaksi.js"></script>
+    <script>
+        // Initialize transaksi page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set tanggal default
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('tanggal-transaksi').value = today;
+            document.getElementById('filter-tanggal').value = today;
+            
+            // Generate nomor transaksi
+            generateNomorTransaksi();
+            
+            // Load data
+            loadTransaksiData();
+            loadNasabahOptions();
+            loadJenisBarangOptions();
+            updateStats();
+            
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileSidebar = document.getElementById('mobile-sidebar');
+            const sidebarOverlay = document.getElementById('sidebar-overlay');
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileSidebar.classList.remove('hidden');
+                });
+            }
+            
+            if (sidebarOverlay) {
+                sidebarOverlay.addEventListener('click', function() {
+                    mobileSidebar.classList.add('hidden');
+                });
+            }
+            
+            // Modal handlers
+            const modal = document.getElementById('modal-transaksi');
+            const modalDetail = document.getElementById('modal-detail');
+            const btnTambah = document.getElementById('btn-tambah-transaksi');
+            const btnBatal = document.getElementById('btn-batal');
+            const btnCloseModal = document.getElementById('btn-close-modal');
+            const btnCloseDetail = document.getElementById('btn-close-detail');
+            const form = document.getElementById('form-transaksi');
+            
+            // Event Listeners
+            btnTambah.addEventListener('click', function() {
+                document.getElementById('modal-title').textContent = 'Tambah Transaksi Baru';
+                resetFormTransaksi();
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            });
+            
+            btnBatal.addEventListener('click', function() {
+                if (confirm('Batalkan transaksi? Data yang belum disimpan akan hilang.')) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+            });
+            
+            btnCloseModal.addEventListener('click', function() {
+                if (confirm('Batalkan transaksi? Data yang belum disimpan akan hilang.')) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+            });
+            
+            btnCloseDetail.addEventListener('click', function() {
+                modalDetail.classList.add('hidden');
+                modalDetail.classList.remove('flex');
+            });
+            
+            // Form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveTransaksi();
+            });
+            
+            // Simpan draft
+            document.getElementById('btn-simpan-draft').addEventListener('click', function() {
+                saveTransaksi(true);
+            });
+            
+            // Cetak struk
+            document.getElementById('btn-cetak-struk').addEventListener('click', function() {
+                const selectedTransaksi = getSelectedTransaksi();
+                if (selectedTransaksi) {
+                    printStruk(selectedTransaksi.id);
+                } else {
+                    alert('Pilih transaksi terlebih dahulu dari tabel!');
+                }
+            });
+            
+            // Tambah barang
+            document.getElementById('btn-tambah-barang').addEventListener('click', function() {
+                tambahBarangKeForm();
+            });
+            
+            // Refresh daftar nasabah
+            document.getElementById('btn-refresh-nasabah').addEventListener('click', function() {
+                loadNasabahOptions();
+                showNotification('Daftar nasabah diperbarui', 'info');
+            });
+            
+            // Pilih nasabah
+            document.getElementById('nasabah').addEventListener('change', function() {
+                updateInfoNasabah(this.value);
+            });
+            
+            // Search functionality
+            document.getElementById('search-transaksi').addEventListener('input', function() {
+                filterTransaksi();
+            });
+            
+            // Filter by tanggal
+            document.getElementById('filter-tanggal').addEventListener('change', function() {
+                filterTransaksi();
+            });
+            
+            // Filter by nasabah
+            document.getElementById('filter-nasabah').addEventListener('change', function() {
+                filterTransaksi();
+            });
+            
+            // Tab functionality
+            document.querySelectorAll('.tab-transaksi').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    document.querySelectorAll('.tab-transaksi').forEach(t => {
+                        t.classList.remove('active', 'text-primary', 'border-primary');
+                        t.classList.add('text-gray-500');
+                    });
+                    
+                    // Add active class to clicked tab
+                    this.classList.add('active', 'text-primary', 'border-primary');
+                    this.classList.remove('text-gray-500');
+                    
+                    // Filter transaksi based on tab
+                    const tabId = this.id;
+                    filterTransaksiByTab(tabId);
+                });
+            });
+            
+            // Close modal when clicking outside
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    if (confirm('Batalkan transaksi? Data yang belum disimpan akan hilang.')) {
+                        modal.classList.add('hidden');
+                        modal.classList.remove('flex');
+                    }
+                }
+            });
+            
+            modalDetail.addEventListener('click', function(e) {
+                if (e.target === modalDetail) {
+                    modalDetail.classList.add('hidden');
+                    modalDetail.classList.remove('flex');
+                }
+            });
+        });
+        
+        // Data transaksi
+        let transaksiData = [];
+        let currentEditId = null;
+        let barangCounter = 0;
+        
+        // Load data dari localStorage
+        function loadTransaksiData() {
+            const savedData = localStorage.getItem('bankSampah_transaksi');
+            if (savedData) {
+                transaksiData = JSON.parse(savedData);
+            } else {
+                // Data contoh jika tidak ada data di localStorage
+                transaksiData = [
+                    {
+                        id: 1,
+                        nomor: 'TRX-20230515-001',
+                        tanggal: '2023-05-15',
+                        nasabahId: 1,
+                        nasabahNama: 'Ahmad Sanusi',
+                        items: [
+                            { id: 1, jenisBarangId: 1, jenisBarangNama: 'Plastik PET', berat: 5.2, hargaBeli: 5000, subtotal: 26000 },
+                            { id: 2, jenisBarangId: 3, jenisBarangNama: 'Kertas Koran', berat: 3.1, hargaBeli: 3000, subtotal: 9300 }
+                        ],
+                        total: 35300,
+                        catatan: 'Sampah sudah bersih dan terpisah',
+                        status: 'selesai'
+                    },
+                    {
+                        id: 2,
+                        nomor: 'TRX-20230515-002',
+                        tanggal: '2023-05-15',
+                        nasabahId: 2,
+                        nasabahNama: 'Siti Rahayu',
+                        items: [
+                            { id: 1, jenisBarangId: 5, jenisBarangNama: 'Kaleng Aluminium', berat: 2.8, hargaBeli: 8000, subtotal: 22400 }
+                        ],
+                        total: 22400,
+                        catatan: '',
+                        status: 'selesai'
+                    },
+                    {
+                        id: 3,
+                        nomor: 'TRX-20230516-001',
+                        tanggal: '2023-05-16',
+                        nasabahId: 3,
+                        nasabahNama: 'Budi Santoso',
+                        items: [
+                            { id: 1, jenisBarangId: 4, jenisBarangNama: 'Kardus', berat: 7.5, hargaBeli: 2500, subtotal: 18750 },
+                            { id: 2, jenisBarangId: 6, jenisBarangNama: 'Botol Kaca', berat: 4.2, hargaBeli: 4000, subtotal: 16800 }
+                        ],
+                        total: 35550,
+                        catatan: 'Botol kaca dibawa dalam box',
+                        status: 'selesai'
+                    }
+                ];
+                localStorage.setItem('bankSampah_transaksi', JSON.stringify(transaksiData));
+            }
+            
+            renderTransaksiTable(transaksiData);
+            updateFilterNasabahOptions();
+        }
+        
+        // Render table transaksi
+        function renderTransaksiTable(data) {
+            const tableBody = document.getElementById('table-transaksi');
+            const emptyMessage = document.getElementById('empty-message');
+            
+            if (data.length === 0) {
+                tableBody.innerHTML = '';
+                emptyMessage.style.display = 'block';
+                return;
+            } else {
+                emptyMessage.style.display = 'none';
+            }
+            
+            tableBody.innerHTML = '';
+            
+            data.forEach((transaksi, index) => {
+                // Hitung total berat
+                const totalBerat = transaksi.items.reduce((sum, item) => sum + item.berat, 0);
+                
+                // Ambil daftar jenis barang unik
+                const jenisBarangList = [...new Set(transaksi.items.map(item => item.jenisBarangNama))].join(', ');
+                
+                // Tentukan kelas status
+                let statusClass = 'bg-green-100 text-green-800';
+                let statusText = 'Selesai';
+                
+                if (transaksi.status === 'draft') {
+                    statusClass = 'bg-yellow-100 text-yellow-800';
+                    statusText = 'Draft';
+                } else if (transaksi.status === 'batal') {
+                    statusClass = 'bg-red-100 text-red-800';
+                    statusText = 'Batal';
+                }
+                
+                const row = document.createElement('tr');
+                row.className = 'border-b hover:bg-gray-50';
+                row.innerHTML = `
+                    <td class="py-4 px-6">${index + 1}</td>
+                    <td class="py-4 px-6 font-medium">${transaksi.nomor}</td>
+                    <td class="py-4 px-6">${formatTanggal(transaksi.tanggal)}</td>
+                    <td class="py-4 px-6">${transaksi.nasabahNama}</td>
+                    <td class="py-4 px-6">${jenisBarangList}</td>
+                    <td class="py-4 px-6">${totalBerat.toFixed(1)} kg</td>
+                    <td class="py-4 px-6 font-medium">Rp ${transaksi.total.toLocaleString('id-ID')}</td>
+                    <td class="py-4 px-6">
+                        <span class="px-2 py-1 rounded-full text-xs font-medium ${statusClass}">${statusText}</span>
+                    </td>
+                    <td class="py-4 px-6">
+                        <button class="text-secondary hover:text-blue-700 mr-3" onclick="lihatDetailTransaksi(${transaksi.id})" title="Lihat detail">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="text-primary hover:text-emerald-700 mr-3" onclick="editTransaksi(${transaksi.id})" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="text-red-500 hover:text-red-700" onclick="hapusTransaksi(${transaksi.id})" title="Hapus">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Filter transaksi
+        function filterTransaksi() {
+            const searchTerm = document.getElementById('search-transaksi').value.toLowerCase();
+            const tanggalFilter = document.getElementById('filter-tanggal').value;
+            const nasabahFilter = document.getElementById('filter-nasabah').value;
+            
+            let filteredData = transaksiData;
+            
+            if (searchTerm) {
+                filteredData = filteredData.filter(transaksi => 
+                    transaksi.nomor.toLowerCase().includes(searchTerm) || 
+                    transaksi.nasabahNama.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            if (tanggalFilter) {
+                filteredData = filteredData.filter(transaksi => transaksi.tanggal === tanggalFilter);
+            }
+            
+            if (nasabahFilter) {
+                filteredData = filteredData.filter(transaksi => transaksi.nasabahId === parseInt(nasabahFilter));
+            }
+            
+            renderTransaksiTable(filteredData);
+        }
+        
+        // Filter transaksi by tab
+        function filterTransaksiByTab(tabId) {
+            let filteredData = transaksiData;
+            
+            if (tabId === 'tab-penimbangan') {
+                // Transaksi penimbangan (nasabah menyerahkan sampah)
+                filteredData = filteredData.filter(transaksi => transaksi.status === 'selesai');
+            } else if (tabId === 'tab-penjualan') {
+                // Penjualan ke pengepul (belum diimplementasi di contoh data)
+                filteredData = [];
+            } else if (tabId === 'tab-draft') {
+                filteredData = filteredData.filter(transaksi => transaksi.status === 'draft');
+            }
+            // tab-semua tidak difilter
+            
+            renderTransaksiTable(filteredData);
+        }
+        
+        // Update filter nasabah options
+        function updateFilterNasabahOptions() {
+            const select = document.getElementById('filter-nasabah');
+            
+            // Hapus options kecuali yang pertama
+            while (select.options.length > 1) {
+                select.remove(1);
+            }
+            
+            // Ambil daftar nasabah unik dari transaksi
+            const nasabahMap = new Map();
+            transaksiData.forEach(transaksi => {
+                if (!nasabahMap.has(transaksi.nasabahId)) {
+                    nasabahMap.set(transaksi.nasabahId, transaksi.nasabahNama);
+                }
+            });
+            
+            // Tambah options
+            nasabahMap.forEach((nama, id) => {
+                const option = document.createElement('option');
+                option.value = id;
+                option.textContent = nama;
+                select.appendChild(option);
+            });
+        }
+        
+        // Generate nomor transaksi
+        function generateNomorTransaksi() {
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            
+            // Hitung jumlah transaksi hari ini
+            const todayStr = `${year}-${month}-${day}`;
+            const transaksiHariIni = transaksiData.filter(t => t.tanggal === todayStr);
+            const nextNumber = transaksiHariIni.length + 1;
+            
+            document.getElementById('nomor-transaksi').value = `TRX-${year}${month}${day}-${String(nextNumber).padStart(3, '0')}`;
+        }
+        
+        // Load nasabah options untuk form
+        function loadNasabahOptions() {
+            const select = document.getElementById('nasabah');
+            
+            // Hapus options kecuali yang pertama
+            while (select.options.length > 1) {
+                select.remove(1);
+            }
+            
+            // Load data nasabah dari localStorage
+            const savedData = localStorage.getItem('bankSampah_nasabah');
+            let nasabahData = [];
+            
+            if (savedData) {
+                nasabahData = JSON.parse(savedData);
+            } else {
+                // Data contoh jika tidak ada data di localStorage
+                nasabahData = [
+                    { id: 1, nomor: 'NSB001', nama: 'Ahmad Sanusi', alamat: 'Jl. Merdeka No. 12', telepon: '081234567890' },
+                    { id: 2, nomor: 'NSB002', nama: 'Siti Rahayu', alamat: 'Jl. Diponegoro No. 45', telepon: '082345678901' },
+                    { id: 3, nomor: 'NSB003', nama: 'Budi Santoso', alamat: 'Jl. Sudirman No. 78', telepon: '083456789012' }
+                ];
+            }
+            
+            // Tambah options
+            nasabahData.forEach(nasabah => {
+                const option = document.createElement('option');
+                option.value = nasabah.id;
+                option.textContent = `${nasabah.nomor} - ${nasabah.nama}`;
+                select.appendChild(option);
+            });
+        }
+        
+        // Load jenis barang options untuk form
+        function loadJenisBarangOptions() {
+            // Data akan digunakan saat menambah baris barang
+            // Tidak perlu mengisi dropdown di sini
+        }
+        
+        // Update info nasabah
+        function updateInfoNasabah(nasabahId) {
+            const infoDiv = document.getElementById('info-nasabah');
+            const detailP = document.getElementById('detail-nasabah');
+            
+            if (!nasabahId) {
+                infoDiv.classList.add('hidden');
+                return;
+            }
+            
+            // Load data nasabah dari localStorage
+            const savedData = localStorage.getItem('bankSampah_nasabah');
+            let nasabahData = [];
+            
+            if (savedData) {
+                nasabahData = JSON.parse(savedData);
+            }
+            
+            const nasabah = nasabahData.find(n => n.id === parseInt(nasabahId));
+            
+            if (nasabah) {
+                detailP.textContent = `Nasabah: ${nasabah.nama} (${nasabah.nomor}) - ${nasabah.alamat} - Telp: ${nasabah.telepon}`;
+                infoDiv.classList.remove('hidden');
+            } else {
+                infoDiv.classList.add('hidden');
+            }
+        }
+        
+        // Tambah barang ke form
+        function tambahBarangKeForm() {
+            barangCounter++;
+            
+            // Sembunyikan baris kosong jika ada
+            const barisKosong = document.getElementById('baris-kosong');
+            if (barisKosong) {
+                barisKosong.style.display = 'none';
+            }
+            
+            // Load data jenis barang dari localStorage
+            const savedData = localStorage.getItem('bankSampah_jenisBarang');
+            let jenisBarangData = [];
+            
+            if (savedData) {
+                jenisBarangData = JSON.parse(savedData);
+            } else {
+                // Data contoh jika tidak ada data di localStorage
+                jenisBarangData = [
+                    { id: 1, nama: 'Plastik PET', hargaBeli: 5000, satuan: 'kg' },
+                    { id: 2, nama: 'Plastik HDPE', hargaBeli: 6000, satuan: 'kg' },
+                    { id: 3, nama: 'Kertas Koran', hargaBeli: 3000, satuan: 'kg' },
+                    { id: 4, nama: 'Kardus', hargaBeli: 2500, satuan: 'kg' },
+                    { id: 5, nama: 'Kaleng Aluminium', hargaBeli: 8000, satuan: 'kg' },
+                    { id: 6, nama: 'Botol Kaca', hargaBeli: 4000, satuan: 'kg' }
+                ];
+            }
+            
+            // Buat options untuk dropdown
+            let optionsHTML = '<option value="">Pilih Jenis Barang</option>';
+            jenisBarangData.forEach(barang => {
+                optionsHTML += `<option value="${barang.id}" data-harga="${barang.hargaBeli}">${barang.nama} (Rp ${barang.hargaBeli.toLocaleString('id-ID')}/kg)</option>`;
+            });
+            
+            // Buat baris baru
+            const newRow = document.createElement('tr');
+            newRow.className = 'border-b';
+            newRow.id = `barang-${barangCounter}`;
+            newRow.innerHTML = `
+                <td class="py-2 px-4 border">
+                    <select class="jenis-barang-select w-full px-2 py-1 border border-gray-300 rounded" onchange="updateHargaBeli(${barangCounter})">
+                        ${optionsHTML}
+                    </select>
+                </td>
+                <td class="py-2 px-4 border">
+                    <input type="number" step="0.1" min="0.1" class="berat-input w-full px-2 py-1 border border-gray-300 rounded" value="1" oninput="hitungSubtotal(${barangCounter})">
+                </td>
+                <td class="py-2 px-4 border">
+                    <input type="number" class="harga-beli-input w-full px-2 py-1 border border-gray-300 rounded bg-gray-50" readonly>
+                </td>
+                <td class="py-2 px-4 border">
+                    <input type="number" class="subtotal-input w-full px-2 py-1 border border-gray-300 rounded bg-gray-50" readonly>
+                </td>
+                <td class="py-2 px-4 border">
+                    <button type="button" class="text-red-500 hover:text-red-700" onclick="hapusBarangDariForm(${barangCounter})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            `;
+            
+            document.getElementById('daftar-barang').appendChild(newRow);
+            
+            // Hitung total
+            hitungTotalTransaksi();
+        }
+        
+        // Update harga beli berdasarkan pilihan jenis barang
+        function updateHargaBeli(barangId) {
+            const row = document.getElementById(`barang-${barangId}`);
+            const select = row.querySelector('.jenis-barang-select');
+            const hargaInput = row.querySelector('.harga-beli-input');
+            
+            const selectedOption = select.options[select.selectedIndex];
+            const hargaBeli = selectedOption.getAttribute('data-harga') || 0;
+            
+            hargaInput.value = hargaBeli;
+            hitungSubtotal(barangId);
+        }
+        
+        // Hitung subtotal untuk barang
+        function hitungSubtotal(barangId) {
+            const row = document.getElementById(`barang-${barangId}`);
+            const beratInput = row.querySelector('.berat-input');
+            const hargaInput = row.querySelector('.harga-beli-input');
+            const subtotalInput = row.querySelector('.subtotal-input');
+            
+            const berat = parseFloat(beratInput.value) || 0;
+            const hargaBeli = parseFloat(hargaInput.value) || 0;
+            const subtotal = berat * hargaBeli;
+            
+            subtotalInput.value = subtotal;
+            hitungTotalTransaksi();
+        }
+        
+        // Hitung total transaksi
+        function hitungTotalTransaksi() {
+            const rows = document.querySelectorAll('#daftar-barang tr[id^="barang-"]');
+            let total = 0;
+            
+            rows.forEach(row => {
+                const subtotalInput = row.querySelector('.subtotal-input');
+                const subtotal = parseFloat(subtotalInput.value) || 0;
+                total += subtotal;
+            });
+            
+            document.getElementById('total-transaksi').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+        
+        // Hapus barang dari form
+        function hapusBarangDariForm(barangId) {
+            const row = document.getElementById(`barang-${barangId}`);
+            row.remove();
+            
+            // Tampilkan baris kosong jika tidak ada barang
+            const rows = document.querySelectorAll('#daftar-barang tr[id^="barang-"]');
+            const barisKosong = document.getElementById('baris-kosong');
+            
+            if (rows.length === 0 && barisKosong) {
+                barisKosong.style.display = '';
+            }
+            
+            hitungTotalTransaksi();
+        }
+        
+        // Reset form transaksi
+        function resetFormTransaksi() {
+            document.getElementById('form-transaksi').reset();
+            
+            // Set tanggal default
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('tanggal-transaksi').value = today;
+            
+            // Generate nomor transaksi baru
+            generateNomorTransaksi();
+            
+            // Hapus semua baris barang
+            const rows = document.querySelectorAll('#daftar-barang tr[id^="barang-"]');
+            rows.forEach(row => row.remove());
+            
+            // Tampilkan baris kosong
+            const barisKosong = document.getElementById('baris-kosong');
+            if (barisKosong) {
+                barisKosong.style.display = '';
+            }
+            
+            // Reset total
+            document.getElementById('total-transaksi').textContent = 'Rp 0';
+            
+            // Reset info nasabah
+            document.getElementById('info-nasabah').classList.add('hidden');
+            
+            // Reset edit id
+            currentEditId = null;
+            
+            // Reset barang counter
+            barangCounter = 0;
+        }
+        
+        // Simpan transaksi
+        function saveTransaksi(isDraft = false) {
+            // Validasi form
+            const nasabahId = document.getElementById('nasabah').value;
+            if (!nasabahId) {
+                alert('Pilih nasabah terlebih dahulu!');
+                return;
+            }
+            
+            // Validasi barang
+            const rows = document.querySelectorAll('#daftar-barang tr[id^="barang-"]');
+            if (rows.length === 0) {
+                alert('Tambahkan minimal satu barang!');
+                return;
+            }
+            
+            // Kumpulkan data barang
+            const items = [];
+            rows.forEach((row, index) => {
+                const select = row.querySelector('.jenis-barang-select');
+                const selectedOption = select.options[select.selectedIndex];
+                
+                if (!select.value) {
+                    alert(`Barang ke-${index + 1}: Pilih jenis barang!`);
+                    return;
+                }
+                
+                const jenisBarangId = parseInt(select.value);
+                const jenisBarangNama = selectedOption.text.split(' (')[0];
+                const berat = parseFloat(row.querySelector('.berat-input').value) || 0;
+                const hargaBeli = parseFloat(row.querySelector('.harga-beli-input').value) || 0;
+                
+                if (berat <= 0) {
+                    alert(`Barang ke-${index + 1}: Berat harus lebih dari 0!`);
+                    return;
+                }
+                
+                items.push({
+                    id: index + 1,
+                    jenisBarangId,
+                    jenisBarangNama,
+                    berat,
+                    hargaBeli,
+                    subtotal: berat * hargaBeli
+                });
+            });
+            
+            // Hitung total
+            const total = items.reduce((sum, item) => sum + item.subtotal, 0);
+            
+            // Dapatkan data nasabah
+            const nasabahSelect = document.getElementById('nasabah');
+            const nasabahText = nasabahSelect.options[nasabahSelect.selectedIndex].text;
+            const nasabahNama = nasabahText.split(' - ')[1] || nasabahText;
+            
+            // Buat objek transaksi
+            const transaksi = {
+                id: currentEditId || transaksiData.length > 0 ? Math.max(...transaksiData.map(t => t.id)) + 1 : 1,
+                nomor: document.getElementById('nomor-transaksi').value,
+                tanggal: document.getElementById('tanggal-transaksi').value,
+                nasabahId: parseInt(nasabahId),
+                nasabahNama: nasabahNama,
+                items: items,
+                total: total,
+                catatan: document.getElementById('catatan').value,
+                status: isDraft ? 'draft' : 'selesai'
+            };
+            
+            if (currentEditId) {
+                // Edit transaksi yang ada
+                const index = transaksiData.findIndex(t => t.id === currentEditId);
+                if (index !== -1) {
+                    transaksiData[index] = transaksi;
+                }
+            } else {
+                // Tambah transaksi baru
+                transaksiData.push(transaksi);
+            }
+            
+            // Simpan ke localStorage
+            localStorage.setItem('bankSampah_transaksi', JSON.stringify(transaksiData));
+            
+            // Tutup modal
+            document.getElementById('modal-transaksi').classList.add('hidden');
+            document.getElementById('modal-transaksi').classList.remove('flex');
+            
+            // Reset form
+            resetFormTransaksi();
+            
+            // Reload data
+            loadTransaksiData();
+            updateStats();
+            updateFilterNasabahOptions();
+            
+            // Tampilkan notifikasi
+            const msg = isDraft ? 'Transaksi berhasil disimpan sebagai draft!' : 'Transaksi berhasil disimpan!';
+            showNotification(msg, 'success');
+            
+            // Jika bukan draft, tampilkan struk
+            if (!isDraft) {
+                printStruk(transaksi.id);
+            }
+        }
+        
+        // Edit transaksi
+        function editTransaksi(id) {
+            const transaksi = transaksiData.find(t => t.id === id);
+            if (!transaksi) return;
+            
+            currentEditId = id;
+            
+            // Isi form
+            document.getElementById('modal-title').textContent = 'Edit Transaksi';
+            document.getElementById('nomor-transaksi').value = transaksi.nomor;
+            document.getElementById('tanggal-transaksi').value = transaksi.tanggal;
+            document.getElementById('nasabah').value = transaksi.nasabahId;
+            document.getElementById('catatan').value = transaksi.catatan || '';
+            
+            // Update info nasabah
+            updateInfoNasabah(transaksi.nasabahId);
+            
+            // Hapus baris kosong
+            const barisKosong = document.getElementById('baris-kosong');
+            if (barisKosong) {
+                barisKosong.style.display = 'none';
+            }
+            
+            // Hapus semua baris barang yang ada
+            const rows = document.querySelectorAll('#daftar-barang tr[id^="barang-"]');
+            rows.forEach(row => row.remove());
+            
+            // Tambahkan barang dari transaksi
+            transaksi.items.forEach((item, index) => {
+                barangCounter++;
+                
+                // Load data jenis barang dari localStorage
+                const savedData = localStorage.getItem('bankSampah_jenisBarang');
+                let jenisBarangData = [];
+                
+                if (savedData) {
+                    jenisBarangData = JSON.parse(savedData);
+                }
+                
+                // Buat options untuk dropdown
+                let optionsHTML = '<option value="">Pilih Jenis Barang</option>';
+                jenisBarangData.forEach(barang => {
+                    const selected = barang.id === item.jenisBarangId ? 'selected' : '';
+                    optionsHTML += `<option value="${barang.id}" data-harga="${barang.hargaBeli}" ${selected}>${barang.nama} (Rp ${barang.hargaBeli.toLocaleString('id-ID')}/kg)</option>`;
+                });
+                
+                // Buat baris baru
+                const newRow = document.createElement('tr');
+                newRow.className = 'border-b';
+                newRow.id = `barang-${barangCounter}`;
+                newRow.innerHTML = `
+                    <td class="py-2 px-4 border">
+                        <select class="jenis-barang-select w-full px-2 py-1 border border-gray-300 rounded" onchange="updateHargaBeli(${barangCounter})">
+                            ${optionsHTML}
+                        </select>
+                    </td>
+                    <td class="py-2 px-4 border">
+                        <input type="number" step="0.1" min="0.1" class="berat-input w-full px-2 py-1 border border-gray-300 rounded" value="${item.berat}" oninput="hitungSubtotal(${barangCounter})">
+                    </td>
+                    <td class="py-2 px-4 border">
+                        <input type="number" class="harga-beli-input w-full px-2 py-1 border border-gray-300 rounded bg-gray-50" value="${item.hargaBeli}" readonly>
+                    </td>
+                    <td class="py-2 px-4 border">
+                        <input type="number" class="subtotal-input w-full px-2 py-1 border border-gray-300 rounded bg-gray-50" value="${item.subtotal}" readonly>
+                    </td>
+                    <td class="py-2 px-4 border">
+                        <button type="button" class="text-red-500 hover:text-red-700" onclick="hapusBarangDariForm(${barangCounter})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                
+                document.getElementById('daftar-barang').appendChild(newRow);
+            });
+            
+            // Hitung total
+            hitungTotalTransaksi();
+            
+            // Tampilkan modal
+            const modal = document.getElementById('modal-transaksi');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        // Hapus transaksi
+        function hapusTransaksi(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus transaksi ini?')) {
+                transaksiData = transaksiData.filter(t => t.id !== id);
+                localStorage.setItem('bankSampah_transaksi', JSON.stringify(transaksiData));
+                loadTransaksiData();
+                updateStats();
+                showNotification('Transaksi berhasil dihapus!', 'success');
+            }
+        }
+        
+        // Lihat detail transaksi
+        function lihatDetailTransaksi(id) {
+            const transaksi = transaksiData.find(t => t.id === id);
+            if (!transaksi) return;
+            
+            // Format detail transaksi
+            let detailHTML = `
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-gray-600">Nomor Transaksi</p>
+                            <p class="font-bold">${transaksi.nomor}</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-600">Tanggal</p>
+                            <p class="font-bold">${formatTanggal(transaksi.tanggal)}</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-600">Nasabah</p>
+                            <p class="font-bold">${transaksi.nasabahNama}</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-600">Status</p>
+                            <span class="px-2 py-1 rounded-full text-xs font-medium ${transaksi.status === 'selesai' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}">
+                                ${transaksi.status === 'selesai' ? 'Selesai' : 'Draft'}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold mb-2">Detail Barang</h4>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full border border-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="py-2 px-4 border text-left">Jenis Barang</th>
+                                        <th class="py-2 px-4 border text-left">Berat (kg)</th>
+                                        <th class="py-2 px-4 border text-left">Harga Beli/kg</th>
+                                        <th class="py-2 px-4 border text-left">Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+            `;
+            
+            transaksi.items.forEach(item => {
+                detailHTML += `
+                    <tr class="border-b">
+                        <td class="py-2 px-4 border">${item.jenisBarangNama}</td>
+                        <td class="py-2 px-4 border">${item.berat.toFixed(2)} kg</td>
+                        <td class="py-2 px-4 border">Rp ${item.hargaBeli.toLocaleString('id-ID')}</td>
+                        <td class="py-2 px-4 border font-medium">Rp ${item.subtotal.toLocaleString('id-ID')}</td>
+                    </tr>
+                `;
+            });
+            
+            detailHTML += `
+                                </tbody>
+                                <tfoot class="bg-gray-50">
+                                    <tr>
+                                        <td colspan="3" class="py-2 px-4 border text-right font-bold">Total:</td>
+                                        <td class="py-2 px-4 border font-bold text-lg">Rp ${transaksi.total.toLocaleString('id-ID')}</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <p class="text-gray-600">Catatan</p>
+                        <p class="mt-1 p-3 bg-gray-50 rounded-lg">${transaksi.catatan || '-'}</p>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-2 pt-4">
+                        <button onclick="printStruk(${transaksi.id})" class="px-4 py-2 bg-secondary hover:bg-blue-600 text-white rounded-lg">
+                            <i class="fas fa-print mr-2"></i>Cetak Struk
+                        </button>
+                        <button onclick="editTransaksi(${transaksi.id})" class="px-4 py-2 border border-primary text-primary hover:bg-emerald-50 rounded-lg">
+                            <i class="fas fa-edit mr-2"></i>Edit
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Isi konten detail
+            document.getElementById('detail-content').innerHTML = detailHTML;
+            
+            // Tampilkan modal
+            const modal = document.getElementById('modal-detail');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        // Print struk
+        function printStruk(transaksiId) {
+            const transaksi = transaksiData.find(t => t.id === transaksiId);
+            if (!transaksi) return;
+            
+            // Buka jendela baru untuk struk
+            const strukWindow = window.open('', '_blank', 'width=400,height=600');
+            
+            const strukHTML = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Struk Transaksi ${transaksi.nomor}</title>
+                    <style>
+                        body { font-family: 'Courier New', monospace; margin: 20px; }
+                        .header { text-align: center; margin-bottom: 20px; }
+                        .title { font-size: 18px; font-weight: bold; }
+                        .subtitle { font-size: 14px; }
+                        .divider { border-top: 1px dashed #000; margin: 10px 0; }
+                        .detail { font-size: 12px; }
+                        .detail table { width: 100%; border-collapse: collapse; }
+                        .detail td { padding: 3px 0; }
+                        .detail .right { text-align: right; }
+                        .total { font-weight: bold; font-size: 14px; }
+                        .footer { margin-top: 30px; font-size: 10px; text-align: center; }
+                        @media print { 
+                            button { display: none; } 
+                            body { margin: 0; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <div class="title">BANK SAMPAH MANDIRI</div>
+                        <div class="subtitle">Jl. Lingkungan Bersih No. 123</div>
+                        <div class="subtitle">Telp: (021) 1234567</div>
+                    </div>
+                    
+                    <div class="divider"></div>
+                    
+                    <div class="detail">
+                        <table>
+                            <tr>
+                                <td>No. Transaksi</td>
+                                <td class="right">${transaksi.nomor}</td>
+                            </tr>
+                            <tr>
+                                <td>Tanggal</td>
+                                <td class="right">${formatTanggal(transaksi.tanggal)}</td>
+                            </tr>
+                            <tr>
+                                <td>Nasabah</td>
+                                <td class="right">${transaksi.nasabahNama}</td>
+                            </tr>
+                        </table>
+                        
+                        <div class="divider"></div>
+                        
+                        <table>
+                            ${transaksi.items.map(item => `
+                                <tr>
+                                    <td>${item.jenisBarangNama}</td>
+                                    <td class="right">${item.berat.toFixed(2)} kg × Rp ${item.hargaBeli.toLocaleString('id-ID')}</td>
+                                    <td class="right">Rp ${item.subtotal.toLocaleString('id-ID')}</td>
+                                </tr>
+                            `).join('')}
+                        </table>
+                        
+                        <div class="divider"></div>
+                        
+                        <table>
+                            <tr class="total">
+                                <td>TOTAL</td>
+                                <td class="right">Rp ${transaksi.total.toLocaleString('id-ID')}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="footer">
+                        <div>Terima kasih telah menjaga lingkungan</div>
+                        <div>Struk ini sebagai bukti transaksi yang sah</div>
+                        <div>www.banksampahmandiri.id</div>
+                    </div>
+                    
+                    <div style="margin-top: 20px; text-align: center;">
+                        <button onclick="window.print()" style="padding: 10px 20px; background: #10b981; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                            Cetak Struk
+                        </button>
+                    </div>
+                </body>
+                </html>
+            `;
+            
+            strukWindow.document.write(strukHTML);
+            strukWindow.document.close();
+            
+            showNotification('Struk telah dibuka di jendela baru', 'info');
+        }
+        
+        // Get selected transaksi from table
+        function getSelectedTransaksi() {
+            // In a real implementation, you would get the selected row
+            // For now, return the first transaksi
+            return transaksiData.length > 0 ? transaksiData[0] : null;
+        }
+        
+        // Format tanggal
+        function formatTanggal(tanggalStr) {
+            const tanggal = new Date(tanggalStr);
+            return tanggal.toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+        
+        // Update stats
+        function updateStats() {
+            const today = new Date().toISOString().split('T')[0];
+            
+            // Filter transaksi hari ini
+            const transaksiHariIni = transaksiData.filter(t => t.tanggal === today && t.status === 'selesai');
+            const transaksiHariIniCount = transaksiHariIni.length;
+            
+            // Hitung total nilai hari ini
+            const totalNilaiHariIni = transaksiHariIni.reduce((sum, t) => sum + t.total, 0);
+            
+            // Hitung total berat hari ini
+            let totalBeratHariIni = 0;
+            transaksiHariIni.forEach(t => {
+                t.items.forEach(item => {
+                    totalBeratHariIni += item.berat;
+                });
+            });
+            
+            // Hitung jumlah nasabah unik hari ini
+            const nasabahHariIni = new Set(transaksiHariIni.map(t => t.nasabahId));
+            
+            // Update UI
+            document.getElementById('transaksi-hari-ini').textContent = transaksiHariIniCount;
+            document.getElementById('nilai-hari-ini').textContent = `Rp ${totalNilaiHariIni.toLocaleString('id-ID')}`;
+            document.getElementById('berat-hari-ini').textContent = `${totalBeratHariIni.toFixed(1)} kg`;
+            document.getElementById('nasabah-aktif').textContent = nasabahHariIni.size;
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'info') {
+            alert(message); // Simple alert for now
+        }
+    </script>
+</body>
+</html>
